@@ -1,0 +1,2496 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lớp Toán Thầy Thống - Đề 1: Hai Tam Giác Bằng Nhau &amp; Chứng Minh 3 Điểm Thẳng Hàng</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       QUY CHUẨN GIAO DIỆN & SƯ PHẠM HÌNH HỌC - LỚP TOÁN THẦY THỐNG
+       ========================================================================== */
+    :root {
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --navy-700: #1e3a8a;
+      --blue-600: #2563eb;
+      --teal-700: #0f766e;
+      --border-light: #e2e8f0;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --err-bg: #fff1f2;
+      --err-border: #f43f5e;
+      --err-text: #9f1239;
+      --teacher-bg: #eff6ff;
+      --teacher-border: #3b82f6;
+      --teacher-text: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f1f5f9;
+      color: var(--navy-900);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Dấu mũ góc chuẩn Toán học Việt Nam (cân đối trên 1 hoặc 3 chữ cái) */
+    .ang {
+      position: relative;
+      display: inline-block;
+      padding: 0 2px;
+      margin-top: 6px;
+      font-family: 'Times New Roman', Times, serif;
+      font-style: italic;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .ang::before {
+      content: "";
+      position: absolute;
+      top: -6px;
+      left: 8%;
+      width: 84%;
+      height: 6px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 8' preserveAspectRatio='none'%3E%3Cpolyline points='1,7 15,1.2 29,7' fill='none' stroke='%230f172a' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      pointer-events: none;
+    }
+
+    /* Chữ ký hiệu điểm/tam giác chuẩn Times New Roman Italic */
+    .m-sym {
+      font-family: 'Times New Roman', Times, serif;
+      font-style: italic;
+      font-weight: 700;
+    }
+
+    /* Khung Đề bài chung của mỗi Bài lớn */
+    .problem-banner {
+      background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+    }
+
+    /* Card 2 cột riêng biệt cho TỪNG CÂU a), b), c) */
+    .subquestion-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border-light);
+      border-radius: 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      margin-bottom: 18px;
+      overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .subquestion-card.card-done {
+      border-color: #6ee7b7;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.11);
+    }
+
+    .sub-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 900px) {
+      .sub-grid {
+        grid-template-columns: 45% 55%;
+      }
+      .sub-col-left {
+        border-right: 1.5px solid var(--border-light);
+      }
+    }
+
+    .sub-col-left {
+      padding: 18px 20px;
+      background-color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sub-col-right {
+      padding: 18px 22px;
+      background-color: #ffffff;
+    }
+
+    .sub-col-right h4 {
+      margin: 0 0 12px 0;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid #e2e8f0;
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy-700);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* QUY TẮC TÁCH DÒNG TRIỆT ĐỂ: Mọi dòng lập luận nằm trong <div> riêng */
+    .sol-line {
+      display: block;
+      margin: 8px 0;
+      line-height: 2.05;
+      font-size: 0.97rem;
+      color: #1e293b;
+    }
+
+    /* Ký hiệu suy ra (\Rightarrow) chuẩn Toán học sắc nét */
+    .imp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 1.24rem;
+      font-weight: 700;
+      color: #1d4ed8;
+      margin: 0 5px 0 1px;
+      vertical-align: -1px;
+      line-height: 1;
+    }
+
+    /* Ký hiệu song song (∥) và vuông góc (⊥) chuẩn SGK Toán Việt Nam */
+    .sym-rel {
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: 700;
+      font-size: 1.06rem;
+      margin: 0 3px;
+    }
+
+    /* KHỐI NGOẶC NHỌN MỞ { CO GIÃN ĐỘNG BẰNG SVG BEZIER (LaTeX \left\{ ... \right.) */
+    .brace-group {
+      display: flex;
+      align-items: stretch;
+      margin: 7px 0 9px 4px;
+      background: linear-gradient(90deg, rgba(241, 245, 249, 0.78) 0%, rgba(255, 255, 255, 0) 96%);
+      border-radius: 10px;
+      padding: 3px 8px 3px 0;
+    }
+
+    .brace-svg-wrap {
+      width: 20px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 7px;
+      user-select: none;
+    }
+
+    .brace-svg-wrap svg {
+      width: 20px;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .brace-items {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      padding: 2px 0;
+    }
+
+    .brace-row {
+      display: block;
+      line-height: 1.98;
+      font-size: 0.96rem;
+      color: #1e293b;
+    }
+
+    /* Hộp lý thuyết Chuyên đề 3 điểm thẳng hàng (Bài 4) */
+    .theory-box {
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      border-left: 6px solid #f59e0b;
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.08);
+    }
+
+    /* Khung chứa SVG sắc nét chuẩn Toán học */
+    .svg-stage {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 8px;
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+      display: block;
+    }
+
+    /* Hiệu ứng nhấp nháy nổi bật cho hai góc MAB (ABM) và NBC (CBN) ở Bài 4 - Phần I */
+    @keyframes blinkTrapAngle {
+      0%, 100% {
+        opacity: 1;
+        filter: drop-shadow(0 0 6px rgba(220, 38, 38, 0.72));
+      }
+      50% {
+        opacity: 0.24;
+        filter: drop-shadow(0 0 1px rgba(220, 38, 38, 0.12));
+      }
+    }
+
+    .blink-angle-mark {
+      animation: blinkTrapAngle 1.3s infinite ease-in-out;
+    }
+
+    /* Ô ĐIỀN KHUYẾT TRỐNG 100% (placeholder="") */
+    .math-input {
+      display: inline-block;
+      width: 68px;
+      min-height: 33px;
+      padding: 2px 7px;
+      margin: 2px 3px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 700;
+      text-align: center;
+      color: var(--navy-900);
+      background-color: #f8fafc;
+      border: 1.8px solid #94a3b8;
+      border-radius: 8px;
+      outline: none;
+      transition: all 0.16s ease;
+      vertical-align: middle;
+    }
+
+    .math-input.w-xs {
+      width: 48px;
+    }
+
+    .math-input.w-sm {
+      width: 66px;
+    }
+
+    .math-input.w-md {
+      width: 96px;
+    }
+
+    .math-input.w-lg {
+      width: 132px;
+    }
+
+    .math-input.w-xl {
+      width: 195px;
+    }
+
+    .math-input:focus {
+      background-color: #ffffff;
+      border-color: var(--blue-600);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+    }
+
+    .math-input.correct {
+      background-color: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .math-input.incorrect {
+      background-color: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+      animation: shakeInput 0.32s ease;
+    }
+
+    .math-input.teacher-preview {
+      background-color: var(--teacher-bg);
+      border-color: var(--teacher-border);
+      color: var(--teacher-text);
+    }
+
+    @keyframes shakeInput {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      50% { transform: translateX(4px); }
+      75% { transform: translateX(-3px); }
+    }
+
+    /* Tabs chuyển đổi Bài 1 -> Bài 4 và Xem tất cả */
+    .problem-sheet {
+      display: none;
+    }
+
+    .problem-sheet.active {
+      display: block;
+      animation: fadeUp 0.2s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 11px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #475569;
+      background-color: #f1f5f9;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .nav-tab:hover {
+      background-color: #e2e8f0;
+      color: var(--navy-900);
+    }
+
+    .nav-tab.active {
+      background-color: #eff6ff;
+      color: var(--navy-700);
+      border-color: #93c5fd;
+      box-shadow: 0 2px 6px rgba(30, 58, 138, 0.08);
+    }
+
+    .tab-pill {
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      background-color: #cbd5e1;
+      color: #1e293b;
+    }
+
+    .nav-tab.active .tab-pill {
+      background-color: var(--navy-700);
+      color: #ffffff;
+    }
+
+    .tab-pill.pill-complete {
+      background-color: #10b981 !important;
+      color: #ffffff !important;
+    }
+
+    /* Pháo giấy Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Canvas Hiệu ứng Pháo giấy Confetti -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ========================================================================
+       THANH CÔNG CỤ CỐ ĐỊNH (STICKY HEADER): TIẾN ĐỘ, CHẾ ĐỘ GIÁO VIÊN & TABS
+       ======================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3">
+      <!-- Hàng 1: Tiêu đề + Bộ công cụ tương tác -->
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-blue-900 text-white tracking-wide uppercase">
+              TRƯỜNG THCS VÂN ĐỒN – LỚP TOÁN THẦY THỐNG
+            </span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300">
+              Ngoặc Nhọn Tổng Hợp &#123; &amp; Dấu Suy Ra ⇒
+            </span>
+          </div>
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">
+            PHIẾU BÀI TẬP HÌNH HỌC ĐIỀN KHUYẾT (ĐỀ 1)
+          </h1>
+        </div>
+
+        <!-- Cụm Tiến độ & Các nút điều khiển -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Thanh tiến độ trực tiếp -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 min-w-[205px]">
+            <div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-1">
+              <span>Đúng:</span>
+              <span id="progress-label" class="text-blue-800 font-extrabold">0 / 0 ô (0%)</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+              <div id="progress-bar" class="h-full bg-gradient-to-r from-blue-700 to-emerald-500 transition-all duration-300" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <!-- Nút Kiểm tra đáp án -->
+          <button id="btn-check-all" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-blue-800 hover:bg-blue-900 text-white shadow-sm transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Kiểm tra đáp án
+          </button>
+
+          <!-- Nút Chế độ Giáo viên: Hiện / Ẩn đáp án mẫu để Thầy Thống dò bài -->
+          <button id="btn-teacher-mode" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            <span id="teacher-mode-text">Chế độ Giáo viên: Hiện đáp án mẫu</span>
+          </button>
+
+          <!-- Nút Làm lại -->
+          <button id="btn-reset" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-700 border border-slate-300 hover:border-rose-300 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><polyline points="3 3 3 8 8 8"></polyline></svg>
+            Làm lại từ đầu
+          </button>
+        </div>
+      </div>
+
+      <!-- Hàng 2: Thanh Tabs chuyển bài & Nút Xem tất cả 4 bài -->
+      <nav class="flex items-center gap-2 overflow-x-auto pt-2.5 pb-0.5 mt-2.5 border-t border-slate-100" aria-label="Điều hướng bài tập">
+        <button type="button" class="nav-tab active" data-tab="bai-1">
+          <span>Bài 1: Tam giác nhọn &amp; Phân giác</span>
+          <span id="pill-bai-1" class="tab-pill">0/0</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="bai-2">
+          <span>Bài 2: Tam giác vuông &amp; Tiên đề Euclid</span>
+          <span id="pill-bai-2" class="tab-pill">0/0</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="bai-3">
+          <span>Bài 3: Tam giác cân &amp; Vuông góc - Song song</span>
+          <span id="pill-bai-3" class="tab-pill">0/0</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="bai-4">
+          <span>Bài 4: Chuyên đề 3 điểm thẳng hàng</span>
+          <span id="pill-bai-4" class="tab-pill">0/0</span>
+        </button>
+        <button type="button" class="nav-tab ml-auto" data-tab="all">
+          <svg class="w-4 h-4 text-blue-700" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
+          <span>Xem tất cả 4 bài (Dò nhanh)</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Banner thông báo phản hồi (Không dùng alert) -->
+  <div id="status-banner" class="hidden max-w-6xl mx-auto px-3 sm:px-6 mt-4">
+    <div id="status-banner-inner" class="rounded-xl px-4 py-3 text-sm font-semibold flex items-center justify-between gap-3 border shadow-sm">
+      <span id="status-banner-msg"></span>
+      <button id="status-banner-close" type="button" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-white/80 hover:bg-white text-slate-700 border border-slate-200 cursor-pointer">
+        Đóng
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal xác nhận Làm lại (Không dùng confirm) -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
+      <h3 class="text-lg font-extrabold text-slate-900">Xác nhận xóa đáp án để làm lại?</h3>
+      <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+        Các ô điền khuyết trong phần đang mở sẽ được làm trống hoàn toàn để học sinh thực hành lại từ đầu.
+      </p>
+      <div class="flex items-center justify-end gap-2.5 mt-5">
+        <button id="btn-cancel-reset" type="button" class="px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
+          Hủy
+        </button>
+        <button id="btn-confirm-reset" type="button" class="px-4 py-2 rounded-xl text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-sm cursor-pointer">
+          Đồng ý làm lại
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       NỘI DUNG CHÍNH: 4 BÀI TOÁN HÌNH HỌC CỦA ĐỀ 1
+       ======================================================================== -->
+  <main class="max-w-6xl mx-auto px-3 sm:px-6 py-6">
+
+    <!-- ======================================================================
+         BÀI 1: TAM GIÁC NHỌN & TIA PHÂN GIÁC (3 HÌNH SVG RIÊNG: 1a, 1b, 1c)
+         ====================================================================== -->
+    <section id="bai-1" class="problem-sheet active" data-problem="bai-1">
+      <div class="problem-banner">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-1.5">
+          <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded bg-blue-500/30 text-blue-100 border border-blue-400/40">
+            BÀI TOÁN HÌNH HỌC - BÀI 1
+          </span>
+          <span class="text-xs text-blue-200 font-medium">Thứ tự đỉnh tương ứng là bắt buộc khi điền kí hiệu Δ</span>
+        </div>
+        <div class="text-sm sm:text-base font-medium leading-relaxed">
+          <strong>Đề bài chung:</strong> Cho Δ<span class="m-sym">ABC</span> nhọn (<span class="m-sym">AB &lt; AC</span>). Tia phân giác của <span class="ang">BAC</span> cắt <span class="m-sym">BC</span> tại <span class="m-sym">I</span>. Trên cạnh <span class="m-sym">AC</span> lấy điểm <span class="m-sym">D</span> sao cho <span class="m-sym">AD = AB</span>.
+        </div>
+      </div>
+
+      <!-- BÀI 1 - CÂU a -->
+      <article class="subquestion-card" data-subcard="1a">
+        <div class="sub-grid">
+          <div class="sub-col-left">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-900 text-xs font-extrabold">Bài 1 • Câu a)</span>
+                <span class="subcard-badge text-xs font-bold text-slate-400">Chưa hoàn thành</span>
+              </div>
+              <div class="text-sm sm:text-base font-bold text-slate-900">
+                a) Chứng minh: Δ<span class="m-sym">ABI</span> = Δ<span class="m-sym">ADI</span>.
+              </div>
+              <div class="text-xs text-slate-500 mt-1">
+                Hình 1a: Vẽ ΔABC, phân giác AI, điểm D trên AC (AD = AB) và đoạn thẳng ID nét liền.
+              </div>
+            </div>
+            <div class="svg-stage">
+              <div id="svg-1a" class="w-full flex justify-center"></div>
+            </div>
+          </div>
+
+          <div class="sub-col-right">
+            <h4>
+              <span>Bài giải điền khuyết • Câu 1a</span>
+              <span class="text-xs font-semibold text-blue-700 normal-case">Ngoặc nhọn &#123; &amp; Suy ra ⇒</span>
+            </h4>
+            <div class="sol-line font-medium">
+              Xét Δ<span class="m-sym">ABI</span> và Δ<input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-strict-order="true" data-answer="ADI" /> có:
+            </div>
+            <div class="brace-group">
+              <div class="brace-svg-wrap" aria-hidden="true"></div>
+              <div class="brace-items">
+                <div class="brace-row">
+                  <span class="m-sym">AB</span> = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="AD|DA" /> (giả thiết)
+                </div>
+                <div class="brace-row">
+                  <span class="ang">BAI</span> = <span class="ang"><input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="DAI|IAD" /></span> (do <span class="m-sym">AI</span> là tia phân giác của <span class="ang">BAC</span>)
+                </div>
+                <div class="brace-row">
+                  <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="AI|IA" /> là cạnh chung
+                </div>
+              </div>
+            </div>
+            <div class="sol-line font-semibold">
+              <span class="imp">&rArr;</span> Δ<span class="m-sym">ABI</span> = Δ<input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-strict-order="true" data-answer="ADI" /> ( <input type="text" class="math-input w-md" placeholder="" autocomplete="off" spellcheck="false" data-answer="c.g.c|c-g-c" /> ) (đpcm).
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- BÀI 1 - CÂU b -->
+      <article class="subquestion-card" data-subcard="1b">
+        <div class="sub-grid">
+          <div class="sub-col-left">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-900 text-xs font-extrabold">Bài 1 • Câu b)</span>
+                <span class="subcard-badge text-xs font-bold text-slate-400">Chưa hoàn thành</span>
+              </div>
+              <div class="text-sm sm:text-base font-bold text-slate-900">
+                b) Hai đường thẳng <span class="m-sym">DI</span> và <span class="m-sym">AB</span> cắt nhau tại <span class="m-sym">E</span>. Chứng minh: <span class="m-sym">BE = DC</span>.
+              </div>
+              <div class="text-xs text-slate-500 mt-1">
+                Hình 1b: Kế thừa 100% Hình 1a + kéo dài AB và DI cắt nhau tại E (nét liền), ký hiệu IB = ID và hai góc đối đỉnh tại I.
+              </div>
+            </div>
+            <div class="svg-stage">
+              <div id="svg-1b" class="w-full flex justify-center"></div>
+            </div>
+          </div>
+
+          <div class="sub-col-right">
+            <h4><span>Bài giải điền khuyết • Câu 1b</span></h4>
+            <div class="sol-line font-medium">
+              Vì Δ<span class="m-sym">ABI</span> = Δ<span class="m-sym">ADI</span> (chứng minh câu a) <span class="imp">&rArr;</span>
+            </div>
+            <div class="brace-group">
+              <div class="brace-svg-wrap" aria-hidden="true"></div>
+              <div class="brace-items">
+                <div class="brace-row">
+                  <span class="m-sym">IB</span> = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="ID|DI" /> (hai cạnh tương ứng)
+                </div>
+                <div class="brace-row">
+                  <span class="ang">ABI</span> = <span class="ang"><input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="ADI|IDA" /></span> (hai góc tương ứng)
+                </div>
+              </div>
+            </div>
+
+            <div class="sol-line font-medium">
+              Ta có (tổng hợp hai góc kề bù):
+            </div>
+            <div class="brace-group">
+              <div class="brace-svg-wrap" aria-hidden="true"></div>
+              <div class="brace-items">
+                <div class="brace-row">
+                  <span class="ang">ABI</span> + <span class="ang">IBE</span> = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="180" />° (hai góc kề bù)
+                </div>
+                <div class="brace-row">
+                  <span class="ang">ADI</span> + <span class="ang"><input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="IDC|CDI" /></span> = 180° (hai góc kề bù)
+                </div>
+                <div class="brace-row">
+                  <span class="ang">ABI</span> = <span class="ang">ADI</span> (chứng minh trên)
+                </div>
+              </div>
+            </div>
+            <div class="sol-line font-semibold">
+              <span class="imp">&rArr;</span> <span class="ang">IBE</span> = <span class="ang"><input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="IDC|CDI" /></span>.
+            </div>
+
+            <div class="sol-line font-medium mt-2">
+              Xét Δ<span class="m-sym">IBE</span> và Δ<input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-strict-order="true" data-answer="IDC" /> có:
+            </div>
+            <div class="brace-group">
+              <div class="brace-svg-wrap" aria-hidden="true"></div>
+              <div class="brace-items">
+                <div class="brace-row">
+                  <span class="ang">IBE</span> = <span class="ang"><input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="IDC|CDI" /></span> (chứng minh trên)
+                </div>
+                <div class="brace-row">
+                  <span class="m-sym">IB</span> = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="ID|DI" /> (chứng minh trên)
+                </div>
+                <div class="brace-row">
+                  <span class="ang">BIE</span> = <span class="ang"><input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="DIC|CID" /></span> (hai góc đối đỉnh)
+                </div>
+              </div>
+            </div>
+            <div class="sol-line font-semibold">
+              <span class="imp">&rArr;</span> Δ<span class="m-sym">IBE</span> = Δ<input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-strict-order="true" data-answer="IDC" /> ( <input type="text" class="math-input w-md" placeholder="" autocomplete="off" spellcheck="false" data-answer="g.c.g|g-c-g" /> )
+            </div>
+            <div class="sol-line font-semibold">
+              <span class="imp">&rArr;</span> <span class="m-sym">BE</span> = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="DC|CD" /> (hai cạnh tương ứng) (đpcm).
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- BÀI 1 - CÂU c -->
+      <article class="subquestion-card" data-subcard="1c">
+        <div class="sub-grid">
+          <div class="sub-col-left">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-900 text-xs font-extrabold">Bài 1 • Câu c)</span>
+                <span class="subcard-badge text-xs font-bold text-slate-400">Chưa hoàn thành</span>
+              </div>
+              <div class="text-sm sm:text-base font-bold text-slate-900">
+                c) Chứng minh: Δ<span class="m-sym">ABC</span> = Δ<span class="m-sym">ADE</span>.
+              </div>
+              <div class="text-xs text-slate-500 mt-1">
+                Hình 1c: Kế thừa 100% Hình 1b + ký hiệu 3 gạch bằng nhau trên BE và DC, tô nền xanh nhạt làm nổi bật ΔABC và ΔADE.
+              </div>
+            </div>
+            <div class="svg-stage">
+              <div id="svg-1c" class="w-full flex justify-center"></div>
+            </div>
+          </div>
+
+          <div class="sub-col-right">
+            <h4><span>Bài giải điền khuyết • Câu 1c</span></h4>
+            <div class="sol-line font-medium">
+              Ta có (cộng đoạn thẳng):
+            </div>
+            <div class="brace-group">
+              <div class="brace-svg-wrap" aria-hidden="true"></div>
+              <div class="brace-items">
+                <div class="brace-row">
+                  <span class="m-sym">AE</span> = <span class="m-sym">AB</span> + <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="BE|EB" /> (do <span class="m-sym">B</span> nằm giữa <span class="m-sym">A</span> và <span class="m-sym">E</span>)
+                </div>
+                <div class="brace-row">
+                  <span class="m-sym">AC</span> = <span class="m-sym">AD</span> + <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="DC|CD" /> (do <span class="m-sym">D</span> nằm giữa <span class="m-sym">A</span> và <span class="m-sym">C</span>)
+                </div>
+                <div class="brace-row">
+                  <span class="m-sym">AB = AD</span> (giả thiết)
+                </div>
+                <div class="brace-row">
+                  <span class="m-sym">BE</span> = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="DC|CD" /> (chứng minh câu b)
+                </div>
+              </div>
+            </div>
+            <div class="sol-line font-semibold">
+              <span class="imp">&rArr;</span> <span class="m-sym">AE</span> = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="AC|CA" />.
+            </div>
+
+            <div class="sol-line font-medium mt-2">
+              Xét Δ<span class="m-sym">ABC</span> và Δ<input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-strict-order="true" data-answer="ADE" /> có:
+            </div>
+            <div class="brace-group">
+              <div class="brace-svg-wrap" aria-hidden="true"></div>
+              <div class="brace-items">
+                <div class="brace-row">
+                  <span class="m-sym">AB</span> = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="AD|DA" /> (giả thiết)
+                </div>
+                <div class="brace-row">
+                  <span class="ang"><input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="BAC|A|CAB|DAE|EAD" /></span> là góc chung
+                </div>
+                <div class="brace-row">
+                  <span class="m-sym">AC</span> = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="AE|EA" /> (chứng minh trên)
+                </div>
+              </div>
+            </div>
+            <div class="sol-line font-semibold">
+              <span class="imp">&rArr;</span> Δ<span class="m-sym">ABC</span> = Δ<input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-strict-order="true" data-answer="ADE" /> ( <input type="text" class="math-input w-md" placeholder="" autocomplete="off" spellcheck="false" data-answer="c.g.c|c-g-c" /> ) (đpcm).
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ======================================================================
+         BÀI 2: TAM GIÁC VUÔNG & TIÊN ĐỀ EUCLID (3 HÌNH SVG RIÊNG: 2a, 2b, 2c)
+         ====================================================================== -->
+    <section id="bai-2" class="problem-sheet" data-problem="bai-2">
+      <div class="problem-banner">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-1.5">
+          <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded bg-blue-500/30 text-blue-100 border border-blue-400/40">
+            BÀI TOÁN HÌNH HỌC - BÀI 2
+          </span>
+          <span class="text-xs text-blue-200 font-medium">Lớp Toán Thầy Thống</span>
+        </div>
+        <div class="text-sm sm:text-base font-medium leading-relaxed">
+          <strong>Đề bài chung:</strong> Cho Δ<span class="m-sym">ABC</span> vuông tại <span class="m-sym">A</span> có <span class="m-sym">M</span> là trung điểm của <span class="m-sym">AC</span>. Kẻ đường thẳng <span class="m-sym">BM</span>, trên tia đối của tia <span class="m-sym">MB</span> lấy điểm <span class="m-sym">D</span> sao cho <span class="m-sym">MD = MB</span>.
+        </div>
+      </div>
+
+      <!-- BÀI 2 - CÂU a -->
+      <article class="subquestion-card" data-subcard="2a">
+        <div class="sub-grid">
+          <div class="sub-col-left">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-900 text-xs font-extrabold">Bài 2 • Câu a)</span>
+                <span class="subcard-badge text-xs font-bold text-slate-400">Chưa hoàn thành</span>
+              </div>
+              <div class="text-sm sm:text-base font-bold text-slate-900">
+                a) Chứng minh: Δ<span class="m-sym">ABM</span> = Δ<span class="m-sym">CDM</span> và <span class="m-sym">AB = CD</span>.
+              </div>
+              <div class="text-xs text-slate-500 mt-1">
+                Hình 2a: Vẽ ΔABC vuông tại A, trung điểm M của AC, đoạn BD qua M (MD = MB), nối đoạn CD nét liền.
+              </div>
+            </div>
+            <div class="svg-stage">
+              <div id="svg-2a" class="w-full flex justify-center"></div>
+            </div>
+          </div>
+
+          <div class="sub-col-right">
+            <h4><span>Bài giải điền khuyết • Câu 2a</span></h4>
+            <div class="sol-line font-medium">
+              Xét Δ<span class="m-sym">ABM</span> và Δ<input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-strict-order="true" data-answer="CDM" /> có:
+            </div>
+            <div class="brace-group">
+              <div class="brace-svg-wrap" aria-hidden="true"></div>
+              <div class="brace-items">
+                <div class="brace-row">
+                  <span class="m-sym">MA</span> = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="MC|CM" /> (do <span class="m-sym">M</span> là trung điểm của <span class="m-sym">AC</span>)
+                </div>
+                <div class="brace-row">
+                  <span class="ang">AMB</span> = <span class="ang"><input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="CMD|DMC" /></span> (hai góc đối đỉnh)
+                </div>
+                <div class="brace-row">
+                  <span class="m-sym">MB</span> = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="MD|DM" /> (giả thiết)
+                </div>
+              </div>
+            </div>
+            <div class="sol-line font-semibold">
+              <span class="imp">&rArr;</span> Δ<span class="m-sym">ABM</span> = Δ<input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-strict-order="true" data-answer="CDM" /> ( <input type="text" class="math-input w-md" placeholder="" autocomplete="off" spellcheck="false" data-answer="c.g.c|c-g-c" /> )
+            </div>
+            <div class="sol-line font-semibold">
+              <span class="imp">&rArr;</span> <span class="m-sym">AB</span> = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="CD|DC" /> (hai cạnh tương ứng) (đpcm).
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- BÀI 2 - CÂU b -->
+      <article class="subquestion-card" data-subcard="2b">
+        <div class="sub-grid">
+          <div class="sub-col-left">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-900 text-xs font-extrabold">Bài 2 • Câu b)</span>
+                <span class="subcard-badge text-xs font-bold text-slate-400">Chưa hoàn thành</span>
+              </div>
+              <div class="text-sm sm:text-base font-bold text-slate-900">
+                b) Chứng minh: Δ<span class="m-sym">CDM</span> là tam giác vuông.
+              </div>
+              <div class="text-xs text-slate-500 mt-1">
+                Hình 2b: Kế thừa 100% Hình 2a + bổ sung ký hiệu bằng nhau (chữ X nhỏ) trên AB và CD, ký hiệu góc vuông tại C.
+              </div>
+            </div>
+            <div class="svg-stage">
+              <div id="svg-2b" class="w-full flex justify-center"></div>
+            </div>
+          </div>
+
+          <div class="sub-col-right">
+            <h4><span>Bài giải điền khuyết • Câu 2b</span></h4>
+            <div class="sol-line font-medium">
+              Ta có:
+            </div>
+            <div class="brace-group">
+              <div class="brace-svg-wrap" aria-hidden="true"></div>
+              <div class="brace-items">
+                <div class="brace-row">
+                  <span class="ang">MAB</span> = <span class="ang"><input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="MCD|DCM" /></span> (hai góc tương ứng, do Δ<span class="m-sym">ABM</span> = Δ<span class="m-sym">CDM</span>)
+                </div>
+                <div class="brace-row">
+                  <span class="ang">MAB</span> = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="90" />° (do Δ<span class="m-sym">ABC</span> vuông tại <span class="m-sym">A</span>)
+                </div>
+              </div>
+            </div>
+            <div class="sol-line font-semibold">
+              <span class="imp">&rArr;</span> <span class="ang">MCD</span> = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="90" />°
+            </div>
+            <div class="sol-line font-semibold">
+              <span class="imp">&rArr;</span> Δ<span class="m-sym">CDM</span> vuông tại <input type="text" class="math-input w-xs" placeholder="" autocomplete="off" spellcheck="false" data-answer="C" /> (đpcm).
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- BÀI 2 - CÂU c -->
+      <article class="subquestion-card" data-subcard="2c">
+        <div class="sub-grid">
+          <div class="sub-col-left">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-900 text-xs font-extrabold">Bài 2 • Câu c)</span>
+                <span class="subcard-badge text-xs font-bold text-slate-400">Chưa hoàn thành</span>
+              </div>
+              <div class="text-sm sm:text-base font-bold text-slate-900">
+                c) Gọi <span class="m-sym">I</span> là trung điểm của <span class="m-sym">BC</span>. Trên tia đối của tia <span class="m-sym">IA</span> lấy điểm <span class="m-sym">E</span> sao cho <span class="m-sym">IA = IE</span>. Chứng minh <span class="m-sym">C</span> là trung điểm của <span class="m-sym">DE</span>.
+              </div>
+              <div class="text-xs text-slate-500 mt-1">
+                Hình 2c: Kế thừa 100% Hình 2b + trung điểm I của BC, đoạn thẳng AE qua I (IA = IE), nối đoạn CE nét liền.
+              </div>
+            </div>
+            <div class="svg-stage">
+              <div id="svg-2c" class="w-full flex justify-center"></div>
+            </div>
+          </div>
+
+          <div class="sub-col-right">
+            <h4><span>Bài giải điền khuyết • Câu 2c</span></h4>
+            <div class="sol-line font-medium">
+              Xét Δ<span class="m-sym">AIB</span> và Δ<input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-strict-order="true" data-answer="EIC" /> có:
+            </div>
+            <div class="brace-group">
+              <div class="brace-svg-wrap" aria-hidden="true"></div>
+              <div class="brace-items">
+                <div class="brace-row">
+                  <span class="m-sym">IA</span> = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="IE|EI" /> (giả thiết)
+                </div>
+                <div class="brace-row">
+                  <span class="ang">AIB</span> = <span class="ang"><input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="EIC|CIE" /></span> (hai góc đối đỉnh)
+                </div>
+                <div class="brace-row">
+                  <span class="m-sym">IB</span> = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="IC|CI" /> (do <span class="m-sym">I</span> là trung điểm của <span class="m-sym">BC</span>)
+                </div>
+              </div>
+            </div>
+            <div class="sol-line font-semibold">
+              <span class="imp">&rArr;</span> Δ<span class="m-sym">AIB</span> = Δ<input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-strict-order="true" data-answer="EIC" /> ( <input type="text" class="math-input w-md" placeholder="" autocomplete="off" spellcheck="false" data-answer="c.g.c|c-g-c" /> ) <span class="imp">&rArr;</span>
+            </div>
+            <div class="brace-group">
+              <div class="brace-svg-wrap" aria-hidden="true"></div>
+              <div class="brace-items">
+                <div class="brace-row">
+                  <span class="m-sym">AB</span> = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="CE|EC" /> (hai cạnh tương ứng) (1)
+                </div>
+                <div class="brace-row">
+                  <span class="ang">BAI</span> = <span class="ang"><input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="CEI|IEC" /></span> (hai góc tương ứng)
+                </div>
+              </div>
+            </div>
+            <div class="sol-line">
+              Mà hai góc <span class="ang">BAI</span> và <span class="ang">CEI</span> ở vị trí so le trong <span class="imp">&rArr;</span> <span class="m-sym">AB</span> <span class="sym-rel">&parallel;</span> <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="CE|EC" />.
+            </div>
+            <div class="sol-line">
+              Vì Δ<span class="m-sym">ABM</span> = Δ<span class="m-sym">CDM</span> (câu a) <span class="imp">&rArr;</span> <span class="ang">ABM</span> = <span class="ang"><input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="CDM|MDC" /></span> (hai góc so le trong) <span class="imp">&rArr;</span> <span class="m-sym">AB</span> <span class="sym-rel">&parallel;</span> <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="CD|DC" />.
+            </div>
+
+            <div class="sol-line font-medium mt-2">
+              Qua điểm <span class="m-sym">C</span> có:
+            </div>
+            <div class="brace-group">
+              <div class="brace-svg-wrap" aria-hidden="true"></div>
+              <div class="brace-items">
+                <div class="brace-row">
+                  <span class="m-sym">CD</span> <span class="sym-rel">&parallel;</span> <span class="m-sym">AB</span> (chứng minh trên)
+                </div>
+                <div class="brace-row">
+                  <span class="m-sym">CE</span> <span class="sym-rel">&parallel;</span> <span class="m-sym">AB</span> (chứng minh trên)
+                </div>
+              </div>
+            </div>
+            <div class="sol-line font-semibold">
+              <span class="imp">&rArr;</span> Ba điểm <span class="m-sym">D, C, E</span> <input type="text" class="math-input w-lg" placeholder="" autocomplete="off" spellcheck="false" data-answer="thẳng hàng" /> (theo tiên đề <input type="text" class="math-input w-md" placeholder="" autocomplete="off" spellcheck="false" data-answer="Euclid|Ơ-clit|Ơclit" />) (*).
+            </div>
+
+            <div class="sol-line font-medium mt-2">
+              Mặt khác:
+            </div>
+            <div class="brace-group">
+              <div class="brace-svg-wrap" aria-hidden="true"></div>
+              <div class="brace-items">
+                <div class="brace-row">
+                  <span class="m-sym">AB = CD</span> (chứng minh câu a)
+                </div>
+                <div class="brace-row">
+                  <span class="m-sym">AB</span> = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="CE|EC" /> (theo (1))
+                </div>
+              </div>
+            </div>
+            <div class="sol-line font-semibold">
+              <span class="imp">&rArr;</span> <span class="m-sym">CD</span> = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="CE|EC" /> (**).
+            </div>
+            <div class="sol-line font-semibold">
+              Từ (*) và (**) <span class="imp">&rArr;</span> <span class="m-sym">C</span> là trung điểm của đoạn thẳng <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="DE|ED" /> (đpcm).
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ======================================================================
+         BÀI 3: TAM GIÁC CÂN & QUAN HỆ VUÔNG GÓC - SONG SONG (3 HÌNH: 3a, 3b, 3c)
+         ====================================================================== -->
+    <section id="bai-3" class="problem-sheet" data-problem="bai-3">
+      <div class="problem-banner">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-1.5">
+          <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded bg-blue-500/30 text-blue-100 border border-blue-400/40">
+            BÀI TOÁN HÌNH HỌC - BÀI 3
+          </span>
+          <span class="text-xs text-blue-200 font-medium">Lớp Toán Thầy Thống</span>
+        </div>
+        <div class="text-sm sm:text-base font-medium leading-relaxed">
+          <strong>Đề bài chung:</strong> Cho Δ<span class="m-sym">ABC</span> cân tại <span class="m-sym">A</span>, gọi <span class="m-sym">E</span> là trung điểm của <span class="m-sym">BC</span>.
+        </div>
+      </div>
+
+      <!-- BÀI 3 - CÂU a -->
+      <article class="subquestion-card" data-subcard="3a">
+        <div class="sub-grid">
+          <div class="sub-col-left">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-900 text-xs font-extrabold">Bài 3 • Câu a)</span>
+                <span class="subcard-badge text-xs font-bold text-slate-400">Chưa hoàn thành</span>
+              </div>
+              <div class="text-sm sm:text-base font-bold text-slate-900">
+                a) Chứng minh Δ<span class="m-sym">ABE</span> = Δ<span class="m-sym">ACE</span> và <span class="m-sym">AE</span> <span class="sym-rel">&perp;</span> <span class="m-sym">BC</span>.
+              </div>
+              <div class="text-xs text-slate-500 mt-1">
+                Hình 3a: Vẽ ΔABC cân tại A, trung điểm E của BC, đoạn thẳng AE nét liền và ký hiệu góc vuông tại E.
+              </div>
+            </div>
+            <div class="svg-stage">
+              <div id="svg-3a" class="w-full flex justify-center"></div>
+            </div>
+          </div>
+
+          <div class="sub-col-right">
+            <h4><span>Bài giải điền khuyết • Câu 3a</span></h4>
+            <div class="sol-line font-medium">
+              Xét Δ<span class="m-sym">ABE</span> và Δ<input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-strict-order="true" data-answer="ACE" /> có:
+            </div>
+            <div class="brace-group">
+              <div class="brace-svg-wrap" aria-hidden="true"></div>
+              <div class="brace-items">
+                <div class="brace-row">
+                  <span class="m-sym">AB</span> = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="AC|CA" /> (do Δ<span class="m-sym">ABC</span> cân tại <span class="m-sym">A</span>)
+                </div>
+                <div class="brace-row">
+                  <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="AE|EA" /> là cạnh chung
+                </div>
+                <div class="brace-row">
+                  <span class="m-sym">BE</span> = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="CE|EC" /> (do <span class="m-sym">E</span> là trung điểm của <span class="m-sym">BC</span>)
+                </div>
+              </div>
+            </div>
+            <div class="sol-line font-semibold">
+              <span class="imp">&rArr;</span> Δ<span class="m-sym">ABE</span> = Δ<input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-strict-order="true" data-answer="ACE" /> ( <input type="text" class="math-input w-md" placeholder="" autocomplete="off" spellcheck="false" data-answer="c.c.c|c-c-c" /> ).
+            </div>
+
+            <div class="sol-line font-medium mt-2">
+              Ta có (hai góc bằng nhau và kề bù):
+            </div>
+            <div class="brace-group">
+              <div class="brace-svg-wrap" aria-hidden="true"></div>
+              <div class="brace-items">
+                <div class="brace-row">
+                  <span class="ang">AEB</span> = <span class="ang"><input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="AEC|CEA" /></span> (hai góc tương ứng)
+                </div>
+                <div class="brace-row">
+                  <span class="ang">AEB</span> + <span class="ang">AEC</span> = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="180" />° (hai góc kề bù)
+                </div>
+              </div>
+            </div>
+            <div class="sol-line font-semibold">
+              <span class="imp">&rArr;</span> <span class="ang">AEB</span> = <span class="ang">AEC</span> = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="90" />° <span class="imp">&rArr;</span> <span class="m-sym">AE</span> <span class="sym-rel">&perp;</span> <span class="m-sym">BC</span> tại <input type="text" class="math-input w-xs" placeholder="" autocomplete="off" spellcheck="false" data-answer="E" /> (đpcm).
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- BÀI 3 - CÂU b -->
+      <article class="subquestion-card" data-subcard="3b">
+        <div class="sub-grid">
+          <div class="sub-col-left">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-900 text-xs font-extrabold">Bài 3 • Câu b)</span>
+                <span class="subcard-badge text-xs font-bold text-slate-400">Chưa hoàn thành</span>
+              </div>
+              <div class="text-sm sm:text-base font-bold text-slate-900">
+                b) Vẽ <span class="m-sym">EK</span> <span class="sym-rel">&perp;</span> <span class="m-sym">AC</span> tại <span class="m-sym">K</span>, <span class="m-sym">EH</span> <span class="sym-rel">&perp;</span> <span class="m-sym">AB</span> tại <span class="m-sym">H</span>. Chứng minh <span class="m-sym">EH = EK</span>.
+              </div>
+              <div class="text-xs text-slate-500 mt-1">
+                Hình 3b: Kế thừa 100% Hình 3a + kẻ EH ⊥ AB tại H, EK ⊥ AC tại K (ký hiệu góc vuông chuẩn nghiêng theo cạnh AB, AC).
+              </div>
+            </div>
+            <div class="svg-stage">
+              <div id="svg-3b" class="w-full flex justify-center"></div>
+            </div>
+          </div>
+
+          <div class="sub-col-right">
+            <h4><span>Bài giải điền khuyết • Câu 3b</span></h4>
+            <div class="sol-line">
+              Vì Δ<span class="m-sym">ABC</span> cân tại <span class="m-sym">A</span> <span class="imp">&rArr;</span> <span class="ang">ABC</span> = <span class="ang"><input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="ACB|BCA|C" /></span>.
+            </div>
+            <div class="sol-line font-medium mt-2">
+              Xét Δ<span class="m-sym">EHB</span> và Δ<input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-strict-order="true" data-answer="EKC" /> có:
+            </div>
+            <div class="brace-group">
+              <div class="brace-svg-wrap" aria-hidden="true"></div>
+              <div class="brace-items">
+                <div class="brace-row">
+                  <span class="ang">EHB</span> = <span class="ang">EKC</span> = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="90" />° (do <span class="m-sym">EH</span> <span class="sym-rel">&perp;</span> <span class="m-sym">AB</span>, <span class="m-sym">EK</span> <span class="sym-rel">&perp;</span> <span class="m-sym">AC</span>)
+                </div>
+                <div class="brace-row">
+                  <span class="m-sym">BE</span> = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="CE|EC" /> (do <span class="m-sym">E</span> là trung điểm của <span class="m-sym">BC</span>)
+                </div>
+                <div class="brace-row">
+                  <span class="ang">HBE</span> = <span class="ang"><input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="KCE|ECK|ACB|BCA|C" /></span> (chứng minh trên)
+                </div>
+              </div>
+            </div>
+            <div class="sol-line font-semibold">
+              <span class="imp">&rArr;</span> Δ<span class="m-sym">EHB</span> = Δ<input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-strict-order="true" data-answer="EKC" /> ( <input type="text" class="math-input w-xl" placeholder="" autocomplete="off" spellcheck="false" data-answer="cạnh huyền - góc nhọn|ch-gn|cạnh huyền góc nhọn" /> )
+            </div>
+            <div class="sol-line font-semibold">
+              <span class="imp">&rArr;</span> <span class="m-sym">EH</span> = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="EK|KE" /> (hai cạnh tương ứng) (đpcm).
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- BÀI 3 - CÂU c -->
+      <article class="subquestion-card" data-subcard="3c">
+        <div class="sub-grid">
+          <div class="sub-col-left">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-900 text-xs font-extrabold">Bài 3 • Câu c)</span>
+                <span class="subcard-badge text-xs font-bold text-slate-400">Chưa hoàn thành</span>
+              </div>
+              <div class="text-sm sm:text-base font-bold text-slate-900">
+                c) Chứng minh <span class="m-sym">HK</span> <span class="sym-rel">&parallel;</span> <span class="m-sym">BC</span>.
+              </div>
+              <div class="text-xs text-slate-500 mt-1">
+                Hình 3c: Kế thừa 100% Hình 3b + nối đoạn HK nét liền cắt AE tại O, ký hiệu góc vuông tại O và AH = AK.
+              </div>
+            </div>
+            <div class="svg-stage">
+              <div id="svg-3c" class="w-full flex justify-center"></div>
+            </div>
+          </div>
+
+          <div class="sub-col-right">
+            <h4><span>Bài giải điền khuyết • Câu 3c</span></h4>
+            <div class="sol-line">
+              Vì Δ<span class="m-sym">EHB</span> = Δ<span class="m-sym">EKC</span> (chứng minh câu b) <span class="imp">&rArr;</span> <span class="m-sym">HB</span> = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="KC|CK" /> (hai cạnh tương ứng).
+            </div>
+
+            <div class="sol-line font-medium mt-2">
+              Ta có (trừ đoạn thẳng):
+            </div>
+            <div class="brace-group">
+              <div class="brace-svg-wrap" aria-hidden="true"></div>
+              <div class="brace-items">
+                <div class="brace-row">
+                  <span class="m-sym">AB = AC</span> (do Δ<span class="m-sym">ABC</span> cân tại <span class="m-sym">A</span>)
+                </div>
+                <div class="brace-row">
+                  <span class="m-sym">HB</span> = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="KC|CK" /> (chứng minh trên)
+                </div>
+              </div>
+            </div>
+            <div class="sol-line font-semibold">
+              <span class="imp">&rArr;</span> <span class="m-sym">AB &minus;</span> <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="HB|BH" /> = <span class="m-sym">AC &minus;</span> <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="KC|CK" /> <span class="imp">&rArr;</span> <span class="m-sym">AH</span> = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="AK|KA" />.
+            </div>
+
+            <div class="sol-line mt-2">
+              Gọi <span class="m-sym">O</span> là giao điểm của <span class="m-sym">AE</span> và <span class="m-sym">HK</span>.
+            </div>
+            <div class="sol-line font-medium">
+              Xét Δ<span class="m-sym">AHO</span> và Δ<input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-strict-order="true" data-answer="AKO" /> có:
+            </div>
+            <div class="brace-group">
+              <div class="brace-svg-wrap" aria-hidden="true"></div>
+              <div class="brace-items">
+                <div class="brace-row">
+                  <span class="m-sym">AH</span> = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="AK|KA" /> (chứng minh trên)
+                </div>
+                <div class="brace-row">
+                  <span class="ang">HAO</span> = <span class="ang"><input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="KAO|OAK" /></span> (do Δ<span class="m-sym">ABE</span> = Δ<span class="m-sym">ACE</span>)
+                </div>
+                <div class="brace-row">
+                  <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="AO|OA" /> là cạnh chung
+                </div>
+              </div>
+            </div>
+            <div class="sol-line font-semibold">
+              <span class="imp">&rArr;</span> Δ<span class="m-sym">AHO</span> = Δ<input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-strict-order="true" data-answer="AKO" /> ( <input type="text" class="math-input w-md" placeholder="" autocomplete="off" spellcheck="false" data-answer="c.g.c|c-g-c" /> ).
+            </div>
+
+            <div class="sol-line font-medium mt-2">
+              Ta có (hai góc bằng nhau và kề bù):
+            </div>
+            <div class="brace-group">
+              <div class="brace-svg-wrap" aria-hidden="true"></div>
+              <div class="brace-items">
+                <div class="brace-row">
+                  <span class="ang">AOH</span> = <span class="ang"><input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="AOK|KOA" /></span> (hai góc tương ứng)
+                </div>
+                <div class="brace-row">
+                  <span class="ang">AOH</span> + <span class="ang">AOK</span> = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="180" />° (hai góc kề bù)
+                </div>
+              </div>
+            </div>
+            <div class="sol-line font-semibold">
+              <span class="imp">&rArr;</span> <span class="ang">AOH</span> = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="90" />° <span class="imp">&rArr;</span> <span class="m-sym">AE</span> <span class="sym-rel">&perp;</span> <span class="m-sym">HK</span> tại <span class="m-sym">O</span>.
+            </div>
+
+            <div class="sol-line font-medium mt-2">
+              Ta lại có (quan hệ từ vuông góc đến song song):
+            </div>
+            <div class="brace-group">
+              <div class="brace-svg-wrap" aria-hidden="true"></div>
+              <div class="brace-items">
+                <div class="brace-row">
+                  <span class="m-sym">AE</span> <span class="sym-rel">&perp;</span> <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="HK|KH" /> (chứng minh trên)
+                </div>
+                <div class="brace-row">
+                  <span class="m-sym">AE</span> <span class="sym-rel">&perp;</span> <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="BC|CB" /> (chứng minh câu a)
+                </div>
+              </div>
+            </div>
+            <div class="sol-line font-semibold">
+              <span class="imp">&rArr;</span> <span class="m-sym">HK</span> <span class="sym-rel">&parallel;</span> <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="BC|CB" /> (đpcm).
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ======================================================================
+         BÀI 4 (CHUYÊN ĐỀ THCS VÂN ĐỒN): PHƯƠNG PHÁP 3 ĐIỂM THẲNG HÀNG & ÁP DỤNG
+         ====================================================================== -->
+    <section id="bai-4" class="problem-sheet" data-problem="bai-4">
+      <div class="problem-banner">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-1.5">
+          <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded bg-amber-400/25 text-amber-200 border border-amber-300/40">
+            TRƯỜNG THCS VÂN ĐỒN • LỚP TOÁN THẦY THỐNG
+          </span>
+          <span class="text-xs text-blue-200 font-medium">Chuyên đề trọng tâm</span>
+        </div>
+        <div class="text-sm sm:text-base font-bold">
+          HƯỚNG DẪN PHƯƠNG PHÁP CHỨNG MINH 3 ĐIỂM THẲNG HÀNG &amp; BÀI TẬP ÁP DỤNG
+        </div>
+      </div>
+
+      <!-- I. HỘP LÝ THUYẾT PHƯƠNG PHÁP (2 CỘT: SVG ĐOẠN MN NÉT ĐỨT + GÓC NHẤP NHÁY & KHUNG ĐIỀN KHUYẾT) -->
+      <div class="theory-box subquestion-card !border-amber-300" data-subcard="4m">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <!-- Cột trái: Hình minh họa phương pháp (Đoạn MN nét đứt + Góc MAB và NBC nhấp nháy) -->
+          <div class="lg:col-span-5">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-amber-900">
+                I. HÌNH MINH HỌA PHƯƠNG PHÁP
+              </div>
+              <span class="subcard-badge text-xs font-bold text-amber-700">Chưa hoàn thành</span>
+            </div>
+            <div class="bg-white border border-amber-200 rounded-xl p-2 flex justify-center">
+              <div id="svg-4-theory" class="w-full flex justify-center"></div>
+            </div>
+            <div class="text-xs text-amber-900/80 mt-2 font-medium text-center">
+              Quan sát hai góc <span class="ang">MBA</span> và <span class="ang">NBC</span> đang nhấp nháy trên đoạn nét đứt <span class="m-sym">MN</span>.
+            </div>
+          </div>
+
+          <!-- Cột phải: Nội dung phương pháp & Bẫy giả đối đỉnh + Khung điền khuyết Cách trình bày chuẩn -->
+          <div class="lg:col-span-7 text-sm text-slate-800 space-y-2.5">
+            <div class="font-extrabold text-base text-amber-950">
+              I. PHƯƠNG PHÁP CHỨNG MINH 3 ĐIỂM THẲNG HÀNG
+            </div>
+            <div>
+              • <strong>Mục tiêu:</strong> Chứng minh ba điểm <span class="m-sym">M, B, N</span> thẳng hàng.
+            </div>
+            <div>
+              • <strong>Dữ kiện thường gặp:</strong> Cho <span class="m-sym">A, B, C</span> thẳng hàng và có <span class="ang">ABM</span> = <span class="ang">CBN</span>.
+            </div>
+            <div class="bg-rose-50 border border-rose-300 text-rose-900 rounded-xl px-3.5 py-2.5 font-semibold">
+              ⚠️ <strong>Bẫy giả đối đỉnh:</strong> Hai góc <span class="ang">ABM</span> và <span class="ang">CBN</span> <u>chưa đối đỉnh</u> vì ba điểm <span class="m-sym">M, B, N</span> chưa thẳng hàng!
+            </div>
+            <div class="bg-white/95 border border-amber-200 rounded-xl px-3.5 py-3 space-y-1">
+              <div class="font-bold text-blue-900">Cách trình bày chuẩn (điền khuyết với ngoặc nhọn &#123; và dấu <span class="imp">&rArr;</span>):</div>
+              <div class="sol-line !my-1 font-medium">Ta có:</div>
+              <div class="brace-group my-1">
+                <div class="brace-svg-wrap" aria-hidden="true"></div>
+                <div class="brace-items">
+                  <div class="brace-row">
+                    <span class="ang">ABM</span> + <span class="ang"><input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="MBC|CBM" /></span> = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="180" />° (hai góc kề bù, do <span class="m-sym">A, B, C</span> thẳng hàng)
+                  </div>
+                  <div class="brace-row">
+                    mà <span class="ang">ABM</span> = <span class="ang"><input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="CBN|NBC" /></span> (theo giả thiết)
+                  </div>
+                </div>
+              </div>
+              <div class="sol-line !my-1 font-semibold">
+                <span class="imp">&rArr;</span> <span class="ang"><input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="CBN|NBC" /></span> + <span class="ang">MBC</span> = 180°
+              </div>
+              <div class="sol-line !my-1 font-semibold">
+                <span class="imp">&rArr;</span> <span class="ang">MBN</span> = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="180" />°
+              </div>
+              <div class="sol-line !my-1 font-bold text-emerald-800">
+                <span class="imp">&rArr;</span> Vậy ba điểm <span class="m-sym">M, B, N</span> <input type="text" class="math-input w-lg" placeholder="" autocomplete="off" spellcheck="false" data-answer="thẳng hàng" />.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ĐỀ BÀI CHUNG PHẦN II. BÀI TẬP ÁP DỤNG -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 mb-4 shadow-xs">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-blue-800 mb-1">
+          II. BÀI TẬP ÁP DỤNG (1,00 điểm)
+        </div>
+        <div class="text-sm sm:text-base font-semibold text-slate-900">
+          Hai đoạn thẳng <span class="m-sym">AB</span> và <span class="m-sym">CD</span> cắt nhau tại <span class="m-sym">O</span>, với <span class="m-sym">O</span> là trung điểm của cả <span class="m-sym">AB</span> và <span class="m-sym">CD</span>.
+        </div>
+      </div>
+
+      <!-- BÀI 4 - CÂU a -->
+      <article class="subquestion-card" data-subcard="4a">
+        <div class="sub-grid">
+          <div class="sub-col-left">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-1 rounded-lg bg-teal-100 text-teal-900 text-xs font-extrabold">Bài 4 • Câu a) (0,25 điểm)</span>
+                <span class="subcard-badge text-xs font-bold text-slate-400">Chưa hoàn thành</span>
+              </div>
+              <div class="text-sm sm:text-base font-bold text-slate-900">
+                a) Chứng minh Δ<span class="m-sym">AOC</span> = Δ<span class="m-sym">BOD</span>.
+              </div>
+              <div class="text-xs text-slate-500 mt-1">
+                Hình 4a: Hai đoạn AB và CD cắt nhau tại trung điểm O của mỗi đường, nối AC và BD nét liền.
+              </div>
+            </div>
+            <div class="svg-stage">
+              <div id="svg-4a" class="w-full flex justify-center"></div>
+            </div>
+          </div>
+
+          <div class="sub-col-right">
+            <h4><span>Bài giải điền khuyết • Câu 4a</span></h4>
+            <div class="sol-line font-medium">
+              Xét Δ<span class="m-sym">AOC</span> và Δ<input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-strict-order="true" data-answer="BOD" /> có:
+            </div>
+            <div class="brace-group">
+              <div class="brace-svg-wrap" aria-hidden="true"></div>
+              <div class="brace-items">
+                <div class="brace-row">
+                  <span class="m-sym">OA</span> = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="OB|BO" /> (do <span class="m-sym">O</span> là trung điểm của <span class="m-sym">AB</span>)
+                </div>
+                <div class="brace-row">
+                  <span class="ang">AOC</span> = <span class="ang"><input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="BOD|DOB" /></span> (hai góc đối đỉnh)
+                </div>
+                <div class="brace-row">
+                  <span class="m-sym">OC</span> = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="OD|DO" /> (do <span class="m-sym">O</span> là trung điểm của <span class="m-sym">CD</span>)
+                </div>
+              </div>
+            </div>
+            <div class="sol-line font-semibold">
+              <span class="imp">&rArr;</span> Δ<span class="m-sym">AOC</span> = Δ<input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-strict-order="true" data-answer="BOD" /> ( <input type="text" class="math-input w-md" placeholder="" autocomplete="off" spellcheck="false" data-answer="c.g.c|c-g-c" /> ) (đpcm).
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- BÀI 4 - CÂU b -->
+      <article class="subquestion-card" data-subcard="4b">
+        <div class="sub-grid">
+          <div class="sub-col-left">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-1 rounded-lg bg-teal-100 text-teal-900 text-xs font-extrabold">Bài 4 • Câu b) (0,25 điểm)</span>
+                <span class="subcard-badge text-xs font-bold text-slate-400">Chưa hoàn thành</span>
+              </div>
+              <div class="text-sm sm:text-base font-bold text-slate-900">
+                b) Chứng minh <span class="m-sym">AC</span> <span class="sym-rel">&parallel;</span> <span class="m-sym">BD</span>.
+              </div>
+              <div class="text-xs text-slate-500 mt-1">
+                Hình 4b: Kế thừa 100% Hình 4a + bổ sung ký hiệu 2 cung góc bằng nhau tại góc CAO và góc DBO.
+              </div>
+            </div>
+            <div class="svg-stage">
+              <div id="svg-4b" class="w-full flex justify-center"></div>
+            </div>
+          </div>
+
+          <div class="sub-col-right">
+            <h4><span>Bài giải điền khuyết • Câu 4b</span></h4>
+            <div class="sol-line font-medium">
+              Ta có:
+            </div>
+            <div class="brace-group">
+              <div class="brace-svg-wrap" aria-hidden="true"></div>
+              <div class="brace-items">
+                <div class="brace-row">
+                  <span class="ang">CAO</span> = <span class="ang"><input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="DBO|OBD" /></span> (hai góc tương ứng, do Δ<span class="m-sym">AOC</span> = Δ<span class="m-sym">BOD</span>)
+                </div>
+                <div class="brace-row">
+                  Hai góc <span class="ang">CAO</span> và <span class="ang">DBO</span> ở vị trí <input type="text" class="math-input w-lg" placeholder="" autocomplete="off" spellcheck="false" data-answer="so le trong" />
+                </div>
+              </div>
+            </div>
+            <div class="sol-line font-semibold">
+              <span class="imp">&rArr;</span> <span class="m-sym">AC</span> <span class="sym-rel">&parallel;</span> <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="BD|DB" /> (đpcm).
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- BÀI 4 - CÂU c -->
+      <article class="subquestion-card" data-subcard="4c">
+        <div class="sub-grid">
+          <div class="sub-col-left">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-1 rounded-lg bg-teal-100 text-teal-900 text-xs font-extrabold">Bài 4 • Câu c) (0,50 điểm)</span>
+                <span class="subcard-badge text-xs font-bold text-slate-400">Chưa hoàn thành</span>
+              </div>
+              <div class="text-sm sm:text-base font-bold text-slate-900">
+                c) Lấy <span class="m-sym">M</span> ∈ <span class="m-sym">AC</span>, <span class="m-sym">N</span> ∈ <span class="m-sym">BD</span> sao cho <span class="m-sym">AM = BN</span>. Chứng minh Δ<span class="m-sym">AOM</span> = Δ<span class="m-sym">BON</span> và ba điểm <span class="m-sym">M, O, N</span> thẳng hàng.
+              </div>
+              <div class="text-xs text-slate-500 mt-1">
+                Hình 4c: Kế thừa Hình 4b + lấy M, N (AM = BN), tô nền vàng nhạt ΔAOM, ΔBON và nối đoạn nét đứt đỏ M-O-N cần chứng minh thẳng hàng.
+              </div>
+            </div>
+            <div class="svg-stage">
+              <div id="svg-4c" class="w-full flex justify-center"></div>
+            </div>
+          </div>
+
+          <div class="sub-col-right">
+            <h4><span>Bài giải điền khuyết • Câu 4c</span></h4>
+            <div class="sol-line text-blue-900 font-bold">
+              * Chứng minh Δ<span class="m-sym">AOM</span> = Δ<span class="m-sym">BON</span>:
+            </div>
+            <div class="sol-line font-medium">
+              Xét Δ<span class="m-sym">AOM</span> và Δ<input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-strict-order="true" data-answer="BON" /> có:
+            </div>
+            <div class="brace-group">
+              <div class="brace-svg-wrap" aria-hidden="true"></div>
+              <div class="brace-items">
+                <div class="brace-row">
+                  <span class="m-sym">OA</span> = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="OB|BO" /> (do <span class="m-sym">O</span> là trung điểm của <span class="m-sym">AB</span>)
+                </div>
+                <div class="brace-row">
+                  <span class="ang">MAO</span> = <span class="ang"><input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="NBO|OBN" /></span> (hai góc so le trong, do <span class="m-sym">AC</span> <span class="sym-rel">&parallel;</span> <span class="m-sym">BD</span>)
+                </div>
+                <div class="brace-row">
+                  <span class="m-sym">AM</span> = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="BN|NB" /> (giả thiết)
+                </div>
+              </div>
+            </div>
+            <div class="sol-line font-semibold">
+              <span class="imp">&rArr;</span> Δ<span class="m-sym">AOM</span> = Δ<input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-strict-order="true" data-answer="BON" /> ( <input type="text" class="math-input w-md" placeholder="" autocomplete="off" spellcheck="false" data-answer="c.g.c|c-g-c" /> ).
+            </div>
+
+            <div class="sol-line text-blue-900 font-bold mt-3">
+              * Chứng minh 3 điểm <span class="m-sym">M, O, N</span> thẳng hàng:
+            </div>
+            <div class="sol-line font-medium">
+              Ta có:
+            </div>
+            <div class="brace-group">
+              <div class="brace-svg-wrap" aria-hidden="true"></div>
+              <div class="brace-items">
+                <div class="brace-row">
+                  <span class="ang">AOM</span> + <span class="ang">MOB</span> = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="180" />° (hai góc kề bù, do <span class="m-sym">A, O, B</span> thẳng hàng)
+                </div>
+                <div class="brace-row">
+                  mà <span class="ang">AOM</span> = <span class="ang"><input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="BON|NOB" /></span> (hai góc tương ứng, do Δ<span class="m-sym">AOM</span> = Δ<span class="m-sym">BON</span>)
+                </div>
+              </div>
+            </div>
+            <div class="sol-line font-semibold">
+              <span class="imp">&rArr;</span> <span class="ang"><input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="BON|NOB" /></span> + <span class="ang">MOB</span> = 180°
+            </div>
+            <div class="sol-line font-semibold">
+              <span class="imp">&rArr;</span> <span class="ang">MON</span> = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="180" />°
+            </div>
+            <div class="sol-line font-semibold">
+              <span class="imp">&rArr;</span> Vậy ba điểm <span class="m-sym">M, O, N</span> <input type="text" class="math-input w-lg" placeholder="" autocomplete="off" spellcheck="false" data-answer="thẳng hàng" /> (đpcm).
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-6xl mx-auto px-3 sm:px-6 py-6 text-center text-xs text-slate-500 border-t border-slate-200 mt-4">
+    Lớp Toán Thầy Thống • Đề 1: Chuyên đề Hai Tam Giác Bằng Nhau &amp; Chứng Minh 3 Điểm Thẳng Hàng
+  </footer>
+
+  <!-- ========================================================================
+       JAVASCRIPT ENGINE:
+       1. BỘ DỰNG HÌNH VECTOR EUCLID SVG CHUẨN TOÁN HỌC & KẾ THỪA KHẮT KHE
+       2. HỆ THỐNG CHẤM ĐIỂM THÔNG MINH, CHẾ ĐỘ GIÁO VIÊN & PHÁO GIẤY CONFETTI
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         PHẦN 1: BỘ HÀM VECTOR TOÁN HỌC VẼ HÌNH HỌC SVG CHÍNH XÁC TUYỆT ĐỐI
+         ====================================================================== */
+      function fmt(n) {
+        return Number(n).toFixed(2);
+      }
+
+      /* Vector đơn vị từ điểm A tới điểm B */
+      function unitVec(A, B) {
+        var dx = B.x - A.x;
+        var dy = B.y - A.y;
+        var len = Math.hypot(dx, dy) || 1;
+        return { x: dx / len, y: dy / len };
+      }
+
+      /* Đoạn thẳng nét liền chuẩn Toán */
+      function solidLine(A, B, color, width) {
+        var c = color || '#1e293b';
+        var w = width || 2;
+        return '<line x1="' + fmt(A.x) + '" y1="' + fmt(A.y) + '" x2="' + fmt(B.x) + '" y2="' + fmt(B.y) + '" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round" />';
+      }
+
+      /* Đoạn thẳng nét đứt chuyên dụng cho 3 điểm chưa chứng minh thẳng hàng ở Bài 4 */
+      function dashedLine(A, B, color, width, dashArray) {
+        var c = color || '#dc2626';
+        var w = width || 2.2;
+        var d = dashArray || '7,5';
+        return '<line x1="' + fmt(A.x) + '" y1="' + fmt(A.y) + '" x2="' + fmt(B.x) + '" y2="' + fmt(B.y) + '" stroke="' + c + '" stroke-width="' + w + '" stroke-dasharray="' + d + '" stroke-linecap="round" />';
+      }
+
+      /* Quạt góc tô màu bán trong suốt (Sector) làm nổi bật góc nhấp nháy */
+      function angleSector(V, P1, P2, radius, fillColor) {
+        var r = radius || 28;
+        var fill = fillColor || 'rgba(239, 68, 68, 0.22)';
+        var a1 = Math.atan2(P1.y - V.y, P1.x - V.x);
+        var a2 = Math.atan2(P2.y - V.y, P2.x - V.x);
+        var diff = a2 - a1;
+        while (diff <= -Math.PI) diff += 2 * Math.PI;
+        while (diff > Math.PI) diff -= 2 * Math.PI;
+        var sweepFlag = diff >= 0 ? 1 : 0;
+        var start = { x: V.x + r * Math.cos(a1), y: V.y + r * Math.sin(a1) };
+        var end = { x: V.x + r * Math.cos(a2), y: V.y + r * Math.sin(a2) };
+        return '<path d="M ' + fmt(V.x) + ' ' + fmt(V.y) + ' L ' + fmt(start.x) + ' ' + fmt(start.y) + ' A ' + fmt(r) + ' ' + fmt(r) + ' 0 0 ' + sweepFlag + ' ' + fmt(end.x) + ' ' + fmt(end.y) + ' Z" fill="' + fill + '" stroke="none" />';
+      }
+
+      /* Đa giác nét liền hoặc tô màu nền nhẹ */
+      function solidPolygon(pts, fill, stroke, width) {
+        var ptStr = pts.map(function (p) { return fmt(p.x) + ',' + fmt(p.y); }).join(' ');
+        var sAttr = stroke ? ' stroke="' + stroke + '" stroke-width="' + (width || 2) + '" stroke-linejoin="round"' : ' stroke="none"';
+        return '<polygon points="' + ptStr + '" fill="' + (fill || 'none') + '"' + sAttr + ' />';
+      }
+
+      /* Chấm điểm + Nhãn chữ Times New Roman Italic Bold 16px chuẩn quy tắc */
+      function pointLabel(P, name, dx, dy, dotColor) {
+        var c = dotColor || '#0f172a';
+        return (
+          '<circle cx="' + fmt(P.x) + '" cy="' + fmt(P.y) + '" r="3.2" fill="' + c + '" />' +
+          '<text x="' + fmt(P.x + dx) + '" y="' + fmt(P.y + dy) + '" font-family="\'Times New Roman\', serif" font-style="italic" font-size="16" font-weight="bold" fill="#0f172a">' + name + '</text>'
+        );
+      }
+
+      /* HÀM BẮT BUỘC 1: rightAngleMark(V, P1, P2, size=11)
+         Dùng vector đơn vị tạo ký hiệu góc vuông chuẩn 90° trên mọi cạnh nghiêng */
+      function rightAngleMark(V, P1, P2, size, color) {
+        var s = size || 11;
+        var col = color || '#dc2626';
+        var u1 = unitVec(V, P1);
+        var u2 = unitVec(V, P2);
+        var A1 = { x: V.x + u1.x * s, y: V.y + u1.y * s };
+        var Corner = { x: V.x + u1.x * s + u2.x * s, y: V.y + u1.y * s + u2.y * s };
+        var A2 = { x: V.x + u2.x * s, y: V.y + u2.y * s };
+        var pts = fmt(A1.x) + ',' + fmt(A1.y) + ' ' + fmt(Corner.x) + ',' + fmt(Corner.y) + ' ' + fmt(A2.x) + ',' + fmt(A2.y);
+        return '<polyline points="' + pts + '" fill="none" stroke="' + col + '" stroke-width="1.5" stroke-linejoin="round" />';
+      }
+
+      /* HÀM BẮT BUỘC 2: tickMarks(A, B, count, len=5.5, color, styleType)
+         Dùng vector pháp tuyến tại trung điểm để vẽ 1 gạch, 2 gạch, 3 gạch, chữ X ('x') hoặc gạch đôi kèm chấm ('double-dot') */
+      function tickMarks(A, B, count, len, color, styleType) {
+        var half = len || 5.5;
+        var col = color || '#dc2626';
+        var u = unitVec(A, B);
+        var n = { x: -u.y, y: u.x };
+        var mid = { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 };
+        var svg = '';
+
+        if (styleType === 'x') {
+          // Chữ X nhỏ cân đối ngay trung điểm đoạn thẳng
+          var d = half * 0.85;
+          var p1 = { x: mid.x - u.x * d - n.x * d, y: mid.y - u.y * d - n.y * d };
+          var p2 = { x: mid.x + u.x * d + n.x * d, y: mid.y + u.y * d + n.y * d };
+          var p3 = { x: mid.x - u.x * d + n.x * d, y: mid.y - u.y * d + n.y * d };
+          var p4 = { x: mid.x + u.x * d - n.x * d, y: mid.y + u.y * d - n.y * d };
+          svg += solidLine(p1, p2, col, 1.55) + solidLine(p3, p4, col, 1.55);
+          return svg;
+        }
+
+        if (styleType === 'double-dot') {
+          // Ký hiệu đặc trưng cho IA = IE (2 vạch vuông góc kẹp chấm tròn ở giữa)
+          var gap = 5;
+          [-gap, gap].forEach(function (offset) {
+            var cPt = { x: mid.x + u.x * offset, y: mid.y + u.y * offset };
+            var s1 = { x: cPt.x - n.x * half, y: cPt.y - n.y * half };
+            var s2 = { x: cPt.x + n.x * half, y: cPt.y + n.y * half };
+            svg += solidLine(s1, s2, col, 1.5);
+          });
+          svg += '<circle cx="' + fmt(mid.x) + '" cy="' + fmt(mid.y) + '" r="2.1" fill="' + col + '" />';
+          return svg;
+        }
+
+        var spacing = 4.2;
+        var startOffset = -((count - 1) * spacing) / 2;
+        for (var i = 0; i < count; i++) {
+          var off = startOffset + i * spacing;
+          var center = { x: mid.x + u.x * off, y: mid.y + u.y * off };
+          var T1 = { x: center.x - n.x * half, y: center.y - n.y * half };
+          var T2 = { x: center.x + n.x * half, y: center.y + n.y * half };
+          svg += solidLine(T1, T2, col, 1.55);
+        }
+        return svg;
+      }
+
+      /* HÀM BẮT BUỘC 3: angleArc(V, P1, P2, radius, arcs=1, slash=false, color)
+         Dùng Math.atan2 vẽ cung góc <path> chuẩn xác theo cung nhỏ giữa hai tia VP1 và VP2 */
+      function angleArc(V, P1, P2, radius, arcs, slash, color) {
+        var rBase = radius || 20;
+        var numArcs = arcs || 1;
+        var col = color || '#dc2626';
+        var a1 = Math.atan2(P1.y - V.y, P1.x - V.x);
+        var a2 = Math.atan2(P2.y - V.y, P2.x - V.x);
+
+        var diff = a2 - a1;
+        while (diff <= -Math.PI) diff += 2 * Math.PI;
+        while (diff > Math.PI) diff -= 2 * Math.PI;
+
+        var sweepFlag = diff >= 0 ? 1 : 0;
+        var out = '';
+
+        for (var i = 0; i < numArcs; i++) {
+          var r = rBase + i * 4.2;
+          var start = { x: V.x + r * Math.cos(a1), y: V.y + r * Math.sin(a1) };
+          var end = { x: V.x + r * Math.cos(a2), y: V.y + r * Math.sin(a2) };
+          out += '<path d="M ' + fmt(start.x) + ' ' + fmt(start.y) + ' A ' + fmt(r) + ' ' + fmt(r) + ' 0 0 ' + sweepFlag + ' ' + fmt(end.x) + ' ' + fmt(end.y) + '" fill="none" stroke="' + col + '" stroke-width="1.5" />';
+        }
+
+        if (slash) {
+          var midAngle = a1 + diff / 2;
+          var rMid = rBase + ((numArcs - 1) * 4.2) / 2;
+          var sIn = { x: V.x + (rMid - 4.5) * Math.cos(midAngle), y: V.y + (rMid - 4.5) * Math.sin(midAngle) };
+          var sOut = { x: V.x + (rMid + 4.5) * Math.cos(midAngle), y: V.y + (rMid + 4.5) * Math.sin(midAngle) };
+          out += solidLine(sIn, sOut, col, 1.5);
+        }
+
+        return out;
+      }
+
+      /* ----------------------------------------------------------------------
+         DỰNG HÌNH BÀI 1 (1a -> 1b -> 1c kế thừa 100%)
+         Tọa độ chuẩn Euclid: viewBox="0 0 420 330"
+         ---------------------------------------------------------------------- */
+      function renderBai1(stage) {
+        var A = { x: 175, y: 42 };
+        var B = { x: 95, y: 232 };
+        var C = { x: 375, y: 232 };
+        var I = { x: 214.75, y: 232 };
+        var D = { x: 324.46, y: 184.00 };
+        var E = { x: 67.95, y: 296.24 };
+
+        var content = '';
+
+        // [LỚP NỀN MỚI Ở 1c]: Tô nền xanh nhạt rất nhẹ làm nổi bật ΔABC và ΔADE
+        if (stage === '1c') {
+          content += solidPolygon([A, B, C], 'rgba(37, 99, 235, 0.06)', null);
+          content += solidPolygon([A, D, E], 'rgba(13, 148, 136, 0.07)', null);
+        }
+
+        // [GỐC 1a - LUÔN CÓ Ở 1a, 1b, 1c]: ΔABC, phân giác AI, điểm D, đoạn ID nét liền
+        content += solidPolygon([A, B, C], 'none', '#1e293b', 2.1);
+        content += solidLine(A, I, '#2563eb', 1.85);
+        content += solidLine(I, D, '#0d9488', 1.85);
+
+        // Ký hiệu câu 1a: Góc BAI = Góc DAI (cung lệch bán kính màu đỏ) & 2 gạch AB = AD
+        content += angleArc(A, B, I, 24, 1, false, '#dc2626');
+        content += angleArc(A, I, D, 29, 1, false, '#dc2626');
+        content += tickMarks(A, B, 2, 5.5, '#dc2626');
+        content += tickMarks(A, D, 2, 5.5, '#dc2626');
+
+        // [BỔ SUNG Ở 1b & KẾ THỪA SANG 1c]: Kéo dài B->E, I->E nét liền; 1 gạch IB = ID; cung đối đỉnh tại I
+        if (stage === '1b' || stage === '1c') {
+          content += solidLine(B, E, '#1e293b', 2.0);
+          content += solidLine(I, E, '#0d9488', 1.85);
+          content += tickMarks(B, I, 1, 5.5, '#7c3aed');
+          content += tickMarks(I, D, 1, 5.5, '#7c3aed');
+          content += angleArc(I, B, E, 18, 1, true, '#0284c7');
+          content += angleArc(I, D, C, 18, 1, true, '#0284c7');
+        }
+
+        // [BỔ SUNG Ở 1c]: Ký hiệu 3 gạch bằng nhau trên BE và DC
+        if (stage === '1c') {
+          content += tickMarks(B, E, 3, 5.2, '#059669');
+          content += tickMarks(D, C, 3, 5.2, '#059669');
+        }
+
+        // Nhãn đỉnh/điểm chuẩn Times New Roman Italic Bold 16px không đè nét
+        content += pointLabel(A, 'A', -6, -10);
+        content += pointLabel(B, 'B', -20, 3);
+        content += pointLabel(C, 'C', 8, 5);
+        content += pointLabel(I, 'I', -4, 21, '#2563eb');
+        content += pointLabel(D, 'D', 9, -5, '#0d9488');
+        if (stage === '1b' || stage === '1c') {
+          content += pointLabel(E, 'E', -19, 14, '#0f172a');
+        }
+
+        return '<svg viewBox="0 0 420 330" aria-label="Hình Bài 1 - ' + stage + '">' + content + '</svg>';
+      }
+
+      /* ----------------------------------------------------------------------
+         DỰNG HÌNH BÀI 2 (2a -> 2b -> 2c kế thừa 100%)
+         Tọa độ chuẩn Euclid: viewBox="0 0 400 340"
+         ---------------------------------------------------------------------- */
+      function renderBai2(stage) {
+        var A = { x: 95, y: 175 };
+        var B = { x: 95, y: 50 };
+        var C = { x: 295, y: 175 };
+        var M = { x: 195, y: 175 };
+        var D = { x: 295, y: 300 };
+        var I = { x: 195, y: 112.5 };
+        var E = { x: 295, y: 50 };
+
+        var content = '';
+
+        // [GỐC 2a - LUÔN CÓ Ở 2a, 2b, 2c]: ΔABC vuông tại A, M trung điểm AC, BD qua M, đoạn CD nét liền
+        content += solidPolygon([A, B, C], 'none', '#1e293b', 2.1);
+        content += solidLine(B, D, '#0284c7', 1.9);
+        content += solidLine(C, D, '#16a34a', 2.0);
+
+        // Ký hiệu câu 2a: Góc vuông tại A, 1 gạch MA=MC, 2 gạch MB=MD, góc đối đỉnh tại M
+        content += rightAngleMark(A, B, C, 12, '#1e3a8a');
+        content += tickMarks(A, M, 1, 5.5, '#7c3aed');
+        content += tickMarks(M, C, 1, 5.5, '#7c3aed');
+        content += tickMarks(B, M, 2, 5.5, '#db2777');
+        content += tickMarks(M, D, 2, 5.5, '#db2777');
+        content += angleArc(M, A, B, 18, 1, false, '#0284c7');
+        content += angleArc(M, C, D, 18, 1, false, '#0284c7');
+
+        // [BỔ SUNG Ở 2b & KẾ THỪA SANG 2c]: Chữ X nhỏ trên AB và CD; ký hiệu góc vuông tại C (góc MCD = 90°)
+        if (stage === '2b' || stage === '2c') {
+          content += tickMarks(A, B, 1, 5.5, '#dc2626', 'x');
+          content += tickMarks(C, D, 1, 5.5, '#dc2626', 'x');
+          content += rightAngleMark(C, M, D, 12, '#1e3a8a');
+        }
+
+        // [BỔ SUNG Ở 2c]: Trung điểm I của BC (3 gạch), đoạn AE qua I (IA = IE), nối đoạn CE (chữ X nhỏ)
+        if (stage === '2c') {
+          content += solidLine(A, E, '#dc2626', 1.85);
+          content += solidLine(C, E, '#16a34a', 2.0);
+          content += tickMarks(B, I, 3, 5.2, '#059669');
+          content += tickMarks(I, C, 3, 5.2, '#059669');
+          content += tickMarks(A, I, 2, 5.2, '#ea580c', 'double-dot');
+          content += tickMarks(I, E, 2, 5.2, '#ea580c', 'double-dot');
+          content += tickMarks(C, E, 1, 5.5, '#dc2626', 'x');
+        }
+
+        // Điểm & Nhãn chuẩn Times New Roman Italic Bold 16px
+        content += pointLabel(A, 'A', -20, 5);
+        content += pointLabel(B, 'B', -20, 4);
+        content += pointLabel(C, 'C', 10, 5);
+        content += pointLabel(M, 'M', -5, -11, '#7c3aed');
+        content += pointLabel(D, 'D', 10, 5, '#16a34a');
+        if (stage === '2c') {
+          content += pointLabel(I, 'I', -4, 21, '#059669');
+          content += pointLabel(E, 'E', 10, 4, '#dc2626');
+        }
+
+        return '<svg viewBox="0 0 400 340" aria-label="Hình Bài 2 - ' + stage + '">' + content + '</svg>';
+      }
+
+      /* ----------------------------------------------------------------------
+         DỰNG HÌNH BÀI 3 (3a -> 3b -> 3c kế thừa 100%)
+         Tọa độ chuẩn Euclid 3-4-5: viewBox="0 0 400 285"
+         ---------------------------------------------------------------------- */
+      function renderBai3(stage) {
+        var A = { x: 200, y: 40 };
+        var B = { x: 65, y: 220 };
+        var C = { x: 335, y: 220 };
+        var E = { x: 200, y: 220 };
+        var H = { x: 113.6, y: 155.2 };
+        var K = { x: 286.4, y: 155.2 };
+        var O = { x: 200, y: 155.2 };
+
+        var content = '';
+
+        // [GỐC 3a - LUÔN CÓ Ở 3a, 3b, 3c]: ΔABC cân tại A, trung điểm E, đoạn AE nét liền, góc vuông tại E
+        content += solidPolygon([A, B, C], 'none', '#1e293b', 2.1);
+        content += solidLine(A, E, '#0284c7', 1.9);
+        content += rightAngleMark(E, A, C, 11, '#1e3a8a');
+        content += tickMarks(B, E, 1, 5.5, '#7c3aed');
+        content += tickMarks(E, C, 1, 5.5, '#7c3aed');
+
+        if (stage === '3a' || stage === '3b') {
+          // Ở 3a và 3b đặt 2 gạch cân AB = AC thoáng đẹp trên sườn trên cạnh AB, AC
+          content += tickMarks(A, H, 2, 5.5, '#db2777');
+          content += tickMarks(A, K, 2, 5.5, '#db2777');
+        }
+
+        // [BỔ SUNG Ở 3b & KẾ THỪA SANG 3c]: Đoạn EH ⊥ AB tại H, EK ⊥ AC tại K, góc B = góc C, 3 gạch EH = EK
+        if (stage === '3b' || stage === '3c') {
+          content += solidLine(E, H, '#dc2626', 1.85);
+          content += solidLine(E, K, '#dc2626', 1.85);
+          content += rightAngleMark(H, B, E, 10.5, '#1e3a8a');
+          content += rightAngleMark(K, C, E, 10.5, '#1e3a8a');
+          content += angleArc(B, A, C, 20, 1, false, '#059669');
+          content += angleArc(C, A, B, 20, 1, false, '#059669');
+          content += tickMarks(E, H, 3, 5.0, '#dc2626');
+          content += tickMarks(E, K, 3, 5.0, '#dc2626');
+        }
+
+        // [BỔ SUNG Ở 3c]: Đoạn HK nét liền cắt AE tại O, góc vuông tại O, ký hiệu AH = AK (chữ X nhỏ) & giữ 2 gạch AB = AC
+        if (stage === '3c') {
+          content += solidLine(H, K, '#16a34a', 2.0);
+          content += rightAngleMark(O, A, K, 10.5, '#1e3a8a');
+          // Vẫn giữ trọn vẹn ký hiệu 2 gạch của câu trước ở phần trên gần đỉnh A và thêm chữ X cho AH = AK
+          var A_topL = { x: 173, y: 76 };
+          var A_topR = { x: 227, y: 76 };
+          content += tickMarks(A, A_topL, 2, 5.0, '#db2777');
+          content += tickMarks(A, A_topR, 2, 5.0, '#db2777');
+          content += tickMarks(A_topL, H, 1, 5.2, '#0d9488', 'x');
+          content += tickMarks(A_topR, K, 1, 5.2, '#0d9488', 'x');
+        }
+
+        // Điểm & Nhãn chuẩn Times New Roman Italic Bold 16px
+        content += pointLabel(A, 'A', -6, -11);
+        content += pointLabel(B, 'B', -20, 6);
+        content += pointLabel(C, 'C', 9, 6);
+        content += pointLabel(E, 'E', -5, 22, '#0284c7');
+        if (stage === '3b' || stage === '3c') {
+          content += pointLabel(H, 'H', -22, -4, '#dc2626');
+          content += pointLabel(K, 'K', 10, -4, '#dc2626');
+        }
+        if (stage === '3c') {
+          content += pointLabel(O, 'O', -17, -6, '#16a34a');
+        }
+
+        return '<svg viewBox="0 0 400 285" aria-label="Hình Bài 3 - ' + stage + '">' + content + '</svg>';
+      }
+
+      /* ----------------------------------------------------------------------
+         DỰNG HÌNH HỘP LÝ THUYẾT BÀI 4:
+         - Đường A-B-C nét liền xanh đậm (#1e3a8a)
+         - Đoạn M-B và B-N (đoạn MN) dùng NÉT ĐỨT ĐỎ stroke-dasharray="7,5"
+         - Hai góc MBA (ABM) và NBC (CBN) tại đỉnh B nhấp nháy nổi bật đồng bộ
+         ---------------------------------------------------------------------- */
+      function renderBai4Theory() {
+        var A = { x: 35, y: 105 };
+        var B = { x: 175, y: 105 };
+        var C = { x: 315, y: 105 };
+        var M = { x: 70, y: 28 };
+        var N = { x: 280, y: 182 };
+
+        var content = '';
+
+        // Nhóm hiệu ứng nhấp nháy đồng bộ cho quạt góc + cung góc + vạch đơn của hai góc ABM (MBA) và CBN (NBC)
+        content += '<g class="blink-angle-mark">';
+        content += angleSector(B, A, M, 31, 'rgba(239, 68, 68, 0.24)');
+        content += angleSector(B, C, N, 31, 'rgba(239, 68, 68, 0.24)');
+        content += angleArc(B, A, M, 31, 1, true, '#dc2626');
+        content += angleArc(B, C, N, 31, 1, true, '#dc2626');
+        content += '</g>';
+
+        // Đường thẳng A-B-C nét liền xanh đậm; đoạn M-B và B-N vẽ NÉT ĐỨT màu đỏ
+        content += solidLine(A, C, '#1e3a8a', 2.3);
+        content += dashedLine(M, B, '#dc2626', 2.4, '7,5');
+        content += dashedLine(B, N, '#dc2626', 2.4, '7,5');
+
+        content += pointLabel(A, 'A', -6, 23);
+        content += pointLabel(B, 'B', -6, 23);
+        content += pointLabel(C, 'C', -5, 23);
+        content += pointLabel(M, 'M', -10, -9, '#dc2626');
+        content += pointLabel(N, 'N', -5, 22, '#dc2626');
+
+        return '<svg viewBox="0 0 350 205" aria-label="Hình minh họa phương pháp chứng minh 3 điểm thẳng hàng">' + content + '</svg>';
+      }
+
+      /* ----------------------------------------------------------------------
+         DỰNG HÌNH BÀI TẬP ÁP DỤNG BÀI 4 (4a -> 4b -> 4c kế thừa 100%)
+         Tọa độ chuẩn Euclid: viewBox="0 0 400 275"
+         ---------------------------------------------------------------------- */
+      function renderBai4(stage) {
+        var O = { x: 200, y: 140 };
+        var A = { x: 65, y: 38 };
+        var B = { x: 335, y: 242 };
+        var C = { x: 65, y: 218 };
+        var D = { x: 335, y: 62 };
+        var M = { x: 65, y: 103 };
+        var N = { x: 335, y: 177 };
+
+        var content = '';
+
+        // [LỚP NỀN MỚI Ở 4c]: Tô vàng nhẹ rgba(253,224,71,0.32) cho hai tam giác ΔAOM và ΔBON
+        if (stage === '4c') {
+          content += solidPolygon([A, O, M], 'rgba(253, 224, 71, 0.32)', null);
+          content += solidPolygon([B, O, N], 'rgba(253, 224, 71, 0.32)', null);
+        }
+
+        // [GỐC 4a - LUÔN CÓ Ở 4a, 4b, 4c]: AB và CD cắt nhau tại O, nối AC và BD nét liền
+        content += solidLine(A, B, '#1e293b', 2.1);
+        content += solidLine(C, D, '#1e293b', 2.1);
+        content += solidLine(A, C, '#1e3a8a', 2.0);
+        content += solidLine(B, D, '#1e3a8a', 2.0);
+
+        // Ký hiệu câu 4a: 1 gạch OA = OB, 2 gạch OC = OD, cung góc đối đỉnh góc AOC = góc BOD
+        content += tickMarks(O, A, 1, 5.5, '#0284c7');
+        content += tickMarks(O, B, 1, 5.5, '#0284c7');
+        content += tickMarks(O, C, 2, 5.5, '#16a34a');
+        content += tickMarks(O, D, 2, 5.5, '#16a34a');
+        content += angleArc(O, A, C, 21, 1, false, '#dc2626');
+        content += angleArc(O, B, D, 21, 1, false, '#dc2626');
+
+        // [BỔ SUNG Ở 4b & KẾ THỪA SANG 4c]: 2 cung góc bằng nhau tại góc CAO và góc DBO (so le trong)
+        if (stage === '4b' || stage === '4c') {
+          content += angleArc(A, C, O, 21, 2, false, '#7c3aed');
+          content += angleArc(B, D, O, 21, 2, false, '#7c3aed');
+        }
+
+        // [BỔ SUNG Ở 4c]: Điểm M, N; 3 gạch AM = BN; đoạn M-O-N vẽ NÉT ĐỨT ĐỎ stroke-dasharray="6,5"
+        if (stage === '4c') {
+          content += dashedLine(M, O, '#dc2626', 2.2, '6,5');
+          content += dashedLine(O, N, '#dc2626', 2.2, '6,5');
+          content += tickMarks(A, M, 3, 5.0, '#b45309');
+          content += tickMarks(B, N, 3, 5.0, '#b45309');
+        }
+
+        // Điểm & Nhãn chuẩn Times New Roman Italic Bold 16px
+        content += pointLabel(A, 'A', -10, -10);
+        content += pointLabel(B, 'B', -4, 22);
+        content += pointLabel(C, 'C', -10, 21);
+        content += pointLabel(D, 'D', -3, -10);
+        content += pointLabel(O, 'O', -5, -12, '#dc2626');
+        if (stage === '4c') {
+          content += pointLabel(M, 'M', -22, 5, '#b45309');
+          content += pointLabel(N, 'N', 10, 5, '#b45309');
+        }
+
+        return '<svg viewBox="0 0 400 275" aria-label="Hình Bài 4 - ' + stage + '">' + content + '</svg>';
+      }
+
+      /* Khởi tạo toàn bộ 13 hình SVG sắc nét */
+      function mountAllSVGs() {
+        var map = {
+          'svg-1a': renderBai1('1a'),
+          'svg-1b': renderBai1('1b'),
+          'svg-1c': renderBai1('1c'),
+          'svg-2a': renderBai2('2a'),
+          'svg-2b': renderBai2('2b'),
+          'svg-2c': renderBai2('2c'),
+          'svg-3a': renderBai3('3a'),
+          'svg-3b': renderBai3('3b'),
+          'svg-3c': renderBai3('3c'),
+          'svg-4-theory': renderBai4Theory(),
+          'svg-4a': renderBai4('4a'),
+          'svg-4b': renderBai4('4b'),
+          'svg-4c': renderBai4('4c')
+        };
+
+        Object.keys(map).forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.innerHTML = map[id];
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         DỰNG NGOẶC NHỌN MỞ { CO GIÃN ĐỘNG BẰNG ĐƯỜNG CONG BEZIER SVG
+         (Giữ nét ngoặc chuẩn đẹp như LaTeX \left\{ ở mọi chiều cao, không bao giờ méo)
+         ---------------------------------------------------------------------- */
+      function buildCurlyBraceSVG(heightPx) {
+        var h = Math.max(44, Math.round(heightPx));
+        var mid = h / 2;
+        var r = Math.min(9, h / 5.5);
+        var xRight = 17.5;
+        var xSpine = 10.5;
+        var xTip = 3.0;
+
+        var d = [
+          'M', fmt(xRight), fmt(2),
+          'Q', fmt(xSpine), fmt(2), fmt(xSpine), fmt(2 + r),
+          'L', fmt(xSpine), fmt(mid - r),
+          'Q', fmt(xSpine), fmt(mid), fmt(xTip), fmt(mid),
+          'Q', fmt(xSpine), fmt(mid), fmt(xSpine), fmt(mid + r),
+          'L', fmt(xSpine), fmt(h - 2 - r),
+          'Q', fmt(xSpine), fmt(h - 2), fmt(xRight), fmt(h - 2)
+        ].join(' ');
+
+        return (
+          '<svg viewBox="0 0 20 ' + h + '" width="20" height="' + h + '" aria-hidden="true">' +
+            '<path d="' + d + '" fill="none" stroke="#1e3a8a" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" />' +
+          '</svg>'
+        );
+      }
+
+      function refreshAllCurlyBraces() {
+        var groups = document.querySelectorAll('.brace-group');
+        for (var i = 0; i < groups.length; i++) {
+          var wrap = groups[i].querySelector('.brace-svg-wrap');
+          var items = groups[i].querySelector('.brace-items');
+          if (!wrap || !items) continue;
+          var h = items.getBoundingClientRect().height;
+          if (h > 10) {
+            wrap.innerHTML = buildCurlyBraceSVG(h);
+          }
+        }
+      }
+
+      function initCurlyBraceObserver() {
+        refreshAllCurlyBraces();
+        if (typeof ResizeObserver === 'function') {
+          var ro = new ResizeObserver(function () {
+            refreshAllCurlyBraces();
+          });
+          var itemsList = document.querySelectorAll('.brace-items');
+          for (var i = 0; i < itemsList.length; i++) {
+            ro.observe(itemsList[i]);
+          }
+        } else {
+          window.addEventListener('resize', refreshAllCurlyBraces);
+        }
+      }
+
+      /* ======================================================================
+         PHẦN 2: CHẤM ĐIỂM THÔNG MINH, CHẾ ĐỘ GIÁO VIÊN & PHÁO GIẤY CONFETTI
+         ====================================================================== */
+      var teacherModeActive = false;
+      var savedStudentValues = new Map();
+      var problemCelebrated = { 'bai-1': false, 'bai-2': false, 'bai-3': false, 'bai-4': false };
+      var fullDeckCelebrated = false;
+
+      /* Chuẩn hóa thông minh chuỗi nhập của học sinh */
+      function normalizeAnswer(str, isCompactCode) {
+        if (typeof str !== 'string') return '';
+        var s = str.trim().toLowerCase();
+        // Gom nhiều khoảng trắng thành 1 khoảng trắng
+        s = s.replace(/\s+/g, ' ');
+        // Thống nhất gạch ngang Unicode
+        s = s.replace(/[–—−]/g, '-');
+        // Bỏ ký hiệu thừa nếu học sinh lỡ gõ Δ, ∠, ^, ° vào trong ô
+        s = s.replace(/[δ∆∠^°]/g, '').trim();
+
+        if (isCompactCode) {
+          // Với tên điểm/cạnh/góc/tam giác hoặc c.g.c, bỏ khoảng trắng để so sánh chính xác
+          s = s.replace(/\s+/g, '');
+        } else {
+          // Chuẩn hóa khoảng trắng quanh dấu gạch ngang (VD: "cạnh huyền-góc nhọn" -> "cạnh huyền - góc nhọn")
+          s = s.replace(/\s*-\s*/g, ' - ');
+        }
+        return s;
+      }
+
+      /* Kiểm tra một ô input có khớp với data-answer hay không */
+      function checkInputMatch(inputEl) {
+        var rawUser = inputEl.value;
+        if (!rawUser || rawUser.trim() === '') return false;
+
+        var rawAns = inputEl.getAttribute('data-answer') || '';
+        var options = rawAns.split('|');
+
+        for (var i = 0; i < options.length; i++) {
+          var opt = options[i].trim();
+          var hasSpaceInAns = /\s/.test(opt);
+          var normOpt = normalizeAnswer(opt, !hasSpaceInAns);
+          var normUsr = normalizeAnswer(rawUser, !hasSpaceInAns);
+          if (normUsr === normOpt) {
+            return true;
+          }
+        }
+        return false;
+      }
+
+      /* Đánh dấu màu Xanh / Đỏ lên một ô input */
+      function markInputState(inputEl, markEmptyAsWrong) {
+        if (teacherModeActive) return false;
+        inputEl.classList.remove('correct', 'incorrect', 'teacher-preview');
+
+        var val = inputEl.value.trim();
+        if (val === '') {
+          if (markEmptyAsWrong) {
+            inputEl.classList.add('incorrect');
+          }
+          return false;
+        }
+
+        if (checkInputMatch(inputEl)) {
+          inputEl.classList.add('correct');
+          return true;
+        } else {
+          void inputEl.offsetWidth;
+          inputEl.classList.add('incorrect');
+          return false;
+        }
+      }
+
+      /* Cập nhật tiến độ từng Câu nhỏ, từng Bài lớn và toàn bộ Đề 1 */
+      function refreshProgress(allowConfetti) {
+        if (teacherModeActive) return;
+
+        var allInputs = document.querySelectorAll('.math-input');
+        var totalCorrect = 0;
+
+        for (var i = 0; i < allInputs.length; i++) {
+          if (checkInputMatch(allInputs[i])) {
+            allInputs[i].classList.add('correct');
+            allInputs[i].classList.remove('incorrect');
+            totalCorrect++;
+          }
+        }
+
+        // Cập nhật trạng thái từng Subcard (1a, 1b, 1c...)
+        var subcards = document.querySelectorAll('.subquestion-card');
+        for (var sc = 0; sc < subcards.length; sc++) {
+          var card = subcards[sc];
+          var cInputs = card.querySelectorAll('.math-input');
+          var cOk = 0;
+          var cTouched = 0;
+          for (var k = 0; k < cInputs.length; k++) {
+            if (cInputs[k].value.trim() !== '') cTouched++;
+            if (checkInputMatch(cInputs[k])) cOk++;
+          }
+          var badge = card.querySelector('.subcard-badge');
+          if (cInputs.length > 0 && cOk === cInputs.length) {
+            card.classList.add('card-done');
+            if (badge) {
+              badge.textContent = 'Hoàn thành đúng ✓ (' + cOk + '/' + cInputs.length + ')';
+              badge.className = 'subcard-badge text-xs font-extrabold text-emerald-600';
+            }
+          } else {
+            card.classList.remove('card-done');
+            if (badge) {
+              if (cTouched > 0) {
+                badge.textContent = 'Đúng ' + cOk + '/' + cInputs.length + ' ô';
+                badge.className = 'subcard-badge text-xs font-bold text-amber-600';
+              } else {
+                badge.textContent = 'Chưa hoàn thành (' + cInputs.length + ' ô)';
+                badge.className = 'subcard-badge text-xs font-bold text-slate-400';
+              }
+            }
+          }
+        }
+
+        // Cập nhật pill từng Bài 1 -> 4 & kiểm tra nổ Confetti
+        ['bai-1', 'bai-2', 'bai-3', 'bai-4'].forEach(function (pid, idx) {
+          var sec = document.getElementById(pid);
+          if (!sec) return;
+          var pInputs = sec.querySelectorAll('.math-input');
+          var pOk = 0;
+          for (var j = 0; j < pInputs.length; j++) {
+            if (checkInputMatch(pInputs[j])) pOk++;
+          }
+          var pill = document.getElementById('pill-' + pid);
+          if (pill) {
+            pill.textContent = pOk + '/' + pInputs.length;
+            if (pInputs.length > 0 && pOk === pInputs.length) {
+              pill.classList.add('pill-complete');
+            } else {
+              pill.classList.remove('pill-complete');
+            }
+          }
+
+          if (pInputs.length > 0 && pOk === pInputs.length) {
+            if (!problemCelebrated[pid] && allowConfetti) {
+              problemCelebrated[pid] = true;
+              launchConfetti(95);
+              showBanner('Chúc mừng! Em đã hoàn thành chính xác 100% toàn bộ Bài ' + (idx + 1) + '!', 'success');
+            }
+          } else {
+            problemCelebrated[pid] = false;
+          }
+        });
+
+        // Thanh tiến độ tổng trên Header
+        var totalCount = allInputs.length;
+        var pct = totalCount > 0 ? Math.round((totalCorrect / totalCount) * 100) : 0;
+        var lbl = document.getElementById('progress-label');
+        var bar = document.getElementById('progress-bar');
+        if (lbl) lbl.textContent = totalCorrect + ' / ' + totalCount + ' ô (' + pct + '%)';
+        if (bar) bar.style.width = pct + '%';
+
+        if (totalCount > 0 && totalCorrect === totalCount) {
+          if (!fullDeckCelebrated && allowConfetti) {
+            fullDeckCelebrated = true;
+            setTimeout(function () { launchConfetti(180); }, 320);
+            showBanner('XUẤT SẮC TUYỆT ĐỐI! Em đã chinh phục trọn vẹn 100% tất cả các câu của Đề 1!', 'success');
+          }
+        } else {
+          fullDeckCelebrated = false;
+        }
+      }
+
+      /* Bật / Tắt Chế độ Giáo viên (Hiện đáp án chuẩn để dò nhanh, tắt trả lại bài làm) */
+      function toggleTeacherMode() {
+        var allInputs = document.querySelectorAll('.math-input');
+        var btnText = document.getElementById('teacher-mode-text');
+        var btnEl = document.getElementById('btn-teacher-mode');
+
+        if (!teacherModeActive) {
+          teacherModeActive = true;
+          savedStudentValues.clear();
+
+          for (var i = 0; i < allInputs.length; i++) {
+            var inp = allInputs[i];
+            savedStudentValues.set(inp, {
+              val: inp.value,
+              wasCorrect: inp.classList.contains('correct'),
+              wasIncorrect: inp.classList.contains('incorrect')
+            });
+            var sampleAns = (inp.getAttribute('data-answer') || '').split('|')[0];
+            inp.value = sampleAns;
+            inp.readOnly = true;
+            inp.classList.remove('correct', 'incorrect');
+            inp.classList.add('teacher-preview');
+          }
+
+          if (btnText) btnText.textContent = 'Đang bật Chế độ Giáo viên (Bấm để Ẩn đáp án)';
+          if (btnEl) {
+            btnEl.classList.remove('bg-amber-50', 'text-amber-900');
+            btnEl.classList.add('bg-blue-700', 'text-white', 'border-blue-800');
+          }
+          showBanner('Đang bật Chế độ Giáo viên: Hiển thị toàn bộ đáp án mẫu chuẩn để Thầy dò lời giải & hình vẽ.', 'info');
+        } else {
+          teacherModeActive = false;
+
+          for (var j = 0; j < allInputs.length; j++) {
+            var inpRestore = allInputs[j];
+            inpRestore.readOnly = false;
+            inpRestore.classList.remove('teacher-preview');
+            var prev = savedStudentValues.get(inpRestore);
+            if (prev) {
+              inpRestore.value = prev.val;
+              if (prev.wasCorrect) inpRestore.classList.add('correct');
+              if (prev.wasIncorrect) inpRestore.classList.add('incorrect');
+            } else {
+              inpRestore.value = '';
+            }
+          }
+
+          if (btnText) btnText.textContent = 'Chế độ Giáo viên: Hiện đáp án mẫu';
+          if (btnEl) {
+            btnEl.classList.remove('bg-blue-700', 'text-white', 'border-blue-800');
+            btnEl.classList.add('bg-amber-50', 'text-amber-900');
+          }
+          refreshProgress(false);
+          showBanner('Đã tắt Chế độ Giáo viên và khôi phục nguyên vẹn trạng thái làm bài của học sinh.', 'info');
+        }
+      }
+
+      /* Hiển thị thông báo Banner thông minh */
+      var bannerTimer = null;
+      function showBanner(msg, type) {
+        var box = document.getElementById('status-banner');
+        var inner = document.getElementById('status-banner-inner');
+        var text = document.getElementById('status-banner-msg');
+        if (!box || !inner || !text) return;
+
+        text.textContent = msg;
+        inner.className = 'rounded-xl px-4 py-3 text-sm font-semibold flex items-center justify-between gap-3 border shadow-sm ';
+        if (type === 'success') {
+          inner.className += 'bg-emerald-50 border-emerald-300 text-emerald-900';
+        } else if (type === 'warning') {
+          inner.className += 'bg-rose-50 border-rose-300 text-rose-900';
+        } else {
+          inner.className += 'bg-blue-50 border-blue-300 text-blue-900';
+        }
+
+        box.classList.remove('hidden');
+        if (bannerTimer) clearTimeout(bannerTimer);
+        bannerTimer = setTimeout(function () {
+          box.classList.add('hidden');
+        }, 6500);
+      }
+
+      /* Lấy danh sách các ô input thuộc phạm vi đang hiển thị trên màn hình */
+      function getVisibleInputs() {
+        var activeSheets = document.querySelectorAll('.problem-sheet.active');
+        var list = [];
+        for (var i = 0; i < activeSheets.length; i++) {
+          var inps = activeSheets[i].querySelectorAll('.math-input');
+          for (var j = 0; j < inps.length; j++) {
+            list.push(inps[j]);
+          }
+        }
+        return list;
+      }
+
+      /* Gắn kết sự kiện cho toàn trang */
+      function bindEvents() {
+        var allInputs = document.querySelectorAll('.math-input');
+        for (var i = 0; i < allInputs.length; i++) {
+          (function (inp) {
+            inp.addEventListener('input', function () {
+              if (teacherModeActive) return;
+              inp.classList.remove('incorrect');
+              if (checkInputMatch(inp)) {
+                inp.classList.add('correct');
+              } else {
+                inp.classList.remove('correct');
+              }
+              refreshProgress(true);
+            });
+
+            inp.addEventListener('change', function () {
+              if (teacherModeActive) return;
+              markInputState(inp, false);
+              refreshProgress(true);
+            });
+
+            inp.addEventListener('keydown', function (e) {
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                if (teacherModeActive) return;
+                var ok = markInputState(inp, true);
+                refreshProgress(true);
+                if (ok) {
+                  var visible = getVisibleInputs();
+                  var idx = visible.indexOf(inp);
+                  if (idx !== -1 && idx + 1 < visible.length) {
+                    visible[idx + 1].focus();
+                  }
+                }
+              }
+            });
+          })(allInputs[i]);
+        }
+
+        // Điều hướng Tabs (Bài 1, Bài 2, Bài 3, Bài 4, Xem tất cả 4 bài)
+        var tabs = document.querySelectorAll('.nav-tab');
+        var sheets = document.querySelectorAll('.problem-sheet');
+        for (var t = 0; t < tabs.length; t++) {
+          (function (tabBtn) {
+            tabBtn.addEventListener('click', function () {
+              var target = tabBtn.getAttribute('data-tab');
+              for (var k = 0; k < tabs.length; k++) tabs[k].classList.remove('active');
+              tabBtn.classList.add('active');
+
+              for (var s = 0; s < sheets.length; s++) {
+                if (target === 'all' || sheets[s].id === target) {
+                  sheets[s].classList.add('active');
+                } else {
+                  sheets[s].classList.remove('active');
+                }
+              }
+              refreshAllCurlyBraces();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+          })(tabs[t]);
+        }
+
+        // Nút Kiểm tra đáp án
+        var btnCheck = document.getElementById('btn-check-all');
+        if (btnCheck) {
+          btnCheck.addEventListener('click', function () {
+            if (teacherModeActive) {
+              showBanner('Hãy tắt Chế độ Giáo viên trước khi kiểm tra bài làm của học sinh.', 'info');
+              return;
+            }
+            var visible = getVisibleInputs();
+            var wrongCount = 0;
+            var firstWrong = null;
+
+            for (var j = 0; j < visible.length; j++) {
+              if (!markInputState(visible[j], true)) {
+                wrongCount++;
+                if (!firstWrong) firstWrong = visible[j];
+              }
+            }
+            refreshProgress(true);
+
+            if (wrongCount === 0 && visible.length > 0) {
+              launchConfetti(90);
+              showBanner('Tuyệt vời! Tất cả ' + visible.length + ' ô điền khuyết trong phần đang mở đều chính xác!', 'success');
+            } else {
+              showBanner('Còn ' + wrongCount + ' ô chưa chính xác hoặc đang để trống (viền đỏ). Em hãy kiểm tra lại nhé!', 'warning');
+              if (firstWrong && typeof firstWrong.scrollIntoView === 'function') {
+                firstWrong.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              }
+            }
+          });
+        }
+
+        // Nút Chế độ Giáo viên
+        var btnTeacher = document.getElementById('btn-teacher-mode');
+        if (btnTeacher) {
+          btnTeacher.addEventListener('click', toggleTeacherMode);
+        }
+
+        // Nút Làm lại & Modal
+        var modal = document.getElementById('reset-modal');
+        var btnReset = document.getElementById('btn-reset');
+        var btnCancel = document.getElementById('btn-cancel-reset');
+        var btnConfirm = document.getElementById('btn-confirm-reset');
+
+        if (btnReset && modal) {
+          btnReset.addEventListener('click', function () {
+            if (teacherModeActive) toggleTeacherMode();
+            modal.classList.remove('hidden');
+          });
+        }
+        if (btnCancel && modal) {
+          btnCancel.addEventListener('click', function () {
+            modal.classList.add('hidden');
+          });
+        }
+        if (btnConfirm && modal) {
+          btnConfirm.addEventListener('click', function () {
+            var visible = getVisibleInputs();
+            for (var k = 0; k < visible.length; k++) {
+              visible[k].value = '';
+              visible[k].classList.remove('correct', 'incorrect', 'teacher-preview');
+            }
+            refreshProgress(false);
+            modal.classList.add('hidden');
+            showBanner('Đã làm trống các ô điền khuyết trong phần đang mở.', 'info');
+          });
+        }
+
+        var btnCloseBanner = document.getElementById('status-banner-close');
+        if (btnCloseBanner) {
+          btnCloseBanner.addEventListener('click', function () {
+            document.getElementById('status-banner').classList.add('hidden');
+          });
+        }
+      }
+
+      /* ======================================================================
+         PHẦN 3: HIỆU ỨNG PHÁO GIẤY CONFETTI THUẦN HTML5 CANVAS
+         ====================================================================== */
+      var canvas = document.getElementById('confetti-canvas');
+      var ctx = canvas ? canvas.getContext('2d') : null;
+      var confettiParticles = [];
+      var animFrameId = null;
+
+      function resizeCanvas() {
+        if (!canvas) return;
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function launchConfetti(amount) {
+        if (!canvas || !ctx) return;
+        resizeCanvas();
+        var palette = ['#1d4ed8', '#10b981', '#f59e0b', '#f43f5e', '#06b6d4', '#8b5cf6'];
+        for (var i = 0; i < amount; i++) {
+          confettiParticles.push({
+            x: canvas.width * (0.2 + Math.random() * 0.6),
+            y: canvas.height * 0.32,
+            vx: (Math.random() - 0.5) * 14,
+            vy: -(Math.random() * 11 + 5),
+            size: Math.random() * 7 + 5,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            rot: Math.random() * 360,
+            rotSpeed: (Math.random() - 0.5) * 12,
+            gravity: 0.31,
+            alpha: 1
+          });
+        }
+        if (!animFrameId) animateConfetti();
+      }
+
+      function animateConfetti() {
+        if (!ctx || !canvas) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (var i = confettiParticles.length - 1; i >= 0; i--) {
+          var p = confettiParticles[i];
+          p.x += p.vx;
+          p.vy += p.gravity;
+          p.y += p.vy;
+          p.vx *= 0.99;
+          p.rot += p.rotSpeed;
+
+          if (p.y > canvas.height - 45) p.alpha -= 0.04;
+          if (p.alpha <= 0 || p.y > canvas.height + 25) {
+            confettiParticles.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          ctx.restore();
+        }
+
+        if (confettiParticles.length > 0) {
+          animFrameId = requestAnimationFrame(animateConfetti);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          animFrameId = null;
+        }
+      }
+
+      /* Khởi chạy toàn bộ ứng dụng khi trang tải xong */
+      window.onload = function () {
+        mountAllSVGs();
+        initCurlyBraceObserver();
+        bindEvents();
+        refreshProgress(false);
+      };
+    })();
+  </script>
+</body>
+</html>
