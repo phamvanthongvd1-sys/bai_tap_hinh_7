@@ -1,0 +1,2285 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lớp Toán Thầy Thống – Ôn Tập KTTX Lần 3: Toán 7 – Chương III. Thống Kê</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       QUY CHUẨN GIAO DIỆN & SƯ PHẠM TOÁN 7 – LỚP TOÁN THẦY THỐNG
+       ========================================================================== */
+    :root {
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --orange: #f97316;
+      --emerald: #10b981;
+      --purple: #8b5cf6;
+      --amber: #eab308;
+      --ok-bg: #dcfce7;
+      --ok-border: #16a34a;
+      --ok-text: #14532d;
+      --err-bg: #fee2e2;
+      --err-border: #dc2626;
+      --err-text: #7f1d1d;
+      --teacher-bg: #eff6ff;
+      --teacher-border: #2563eb;
+      --teacher-text: #1e40af;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f1f5f9;
+      color: var(--navy-900);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Bố cục Card câu hỏi 2 cột chuẩn mực */
+    .question-card {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      margin-bottom: 20px;
+      overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .question-card:hover {
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07);
+    }
+
+    .question-card.card-completed {
+      border-color: #4ade80;
+      box-shadow: 0 4px 16px rgba(22, 163, 74, 0.12);
+    }
+
+    .q-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 900px) {
+      .q-grid {
+        grid-template-columns: 48% 52%;
+      }
+      .q-col-left {
+        border-right: 1.5px solid #e2e8f0;
+      }
+    }
+
+    .q-col-left {
+      padding: 20px 22px;
+      background-color: #fcfdff;
+    }
+
+    .q-col-right {
+      padding: 20px 22px;
+      background-color: #ffffff;
+    }
+
+    .q-col-right h4 {
+      margin: 0 0 12px 0;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid #e2e8f0;
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #1e3a8a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* QUY TẮC TÁCH DÒNG TRIỆT ĐỂ: Mọi dòng lập luận đặt trong .step-line */
+    .step-line {
+      display: block;
+      margin: 8px 0;
+      line-height: 2.0;
+      font-size: 0.96rem;
+      color: #1e293b;
+    }
+
+    /* Hộp nhắc công thức / quy tắc sư phạm (.theory-box) */
+    .theory-box {
+      display: block;
+      background-color: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #f59e0b;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 0 0 12px 0;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: #78350f;
+    }
+
+    /* QUY TẮC PHÂN SỐ XẾP CHỒNG ĐỤC LỖ (.fraction) */
+    .fraction {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 5px;
+      font-weight: 600;
+    }
+
+    .fraction-num {
+      border-bottom: 1.8px solid #1e293b;
+      padding: 2px 7px;
+      text-align: center;
+      width: 100%;
+      line-height: 1.35;
+    }
+
+    .fraction-den {
+      padding: 2px 7px;
+      text-align: center;
+      width: 100%;
+      line-height: 1.35;
+    }
+
+    /* QUY TẮC Ô ĐIỀN KHUYẾT TRỐNG 100% (placeholder="") */
+    .math-input {
+      display: inline-block;
+      width: 68px;
+      min-height: 33px;
+      padding: 2px 7px;
+      margin: 2px 3px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 700;
+      text-align: center;
+      color: var(--navy-900);
+      background-color: #f8fafc;
+      border: 1.8px solid #94a3b8;
+      border-radius: 8px;
+      outline: none;
+      transition: all 0.16s ease;
+      vertical-align: middle;
+    }
+
+    .math-input.w-xs { width: 46px; }
+    .math-input.w-sm { width: 64px; }
+    .math-input.w-md { width: 88px; }
+    .math-input.w-lg { width: 122px; }
+
+    .fraction .math-input {
+      min-height: 29px;
+      padding: 1px 5px;
+      margin: 1px 2px;
+    }
+
+    .math-input:focus {
+      background-color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+    }
+
+    .math-input.correct {
+      background-color: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .math-input.incorrect {
+      background-color: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+      animation: gentleShake 0.32s ease;
+    }
+
+    .math-input.teacher-preview {
+      background-color: var(--teacher-bg);
+      border-color: var(--teacher-border);
+      color: var(--teacher-text);
+    }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      50% { transform: translateX(4px); }
+      75% { transform: translateX(-3px); }
+    }
+
+    /* Các nút chọn Trắc nghiệm A, B, C, D */
+    .mcq-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    .mcq-options.mcq-1col {
+      grid-template-columns: 1fr;
+    }
+
+    @media (max-width: 560px) {
+      .mcq-options {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mcq-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background-color: #ffffff;
+      color: #1e293b;
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .mcq-btn:hover {
+      border-color: #60a5fa;
+      background-color: #eff6ff;
+    }
+
+    .mcq-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background-color: #f1f5f9;
+      color: #334155;
+      font-weight: 800;
+      font-size: 0.84rem;
+      flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+
+    .mcq-btn.correct {
+      background-color: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+      font-weight: 600;
+    }
+
+    .mcq-btn.correct .mcq-letter {
+      background-color: #16a34a;
+      color: #ffffff;
+    }
+
+    .mcq-btn.incorrect {
+      background-color: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+      animation: gentleShake 0.32s ease;
+    }
+
+    .mcq-btn.incorrect .mcq-letter {
+      background-color: #dc2626;
+      color: #ffffff;
+    }
+
+    .mcq-btn.teacher-preview {
+      background-color: var(--teacher-bg);
+      border-color: var(--teacher-border);
+      color: var(--teacher-text);
+      font-weight: 600;
+    }
+
+    .mcq-btn.teacher-preview .mcq-letter {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Tabs chuyển đổi Sheet */
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeSlide 0.2s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sheet-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: 11px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #475569;
+      background-color: #f1f5f9;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .sheet-tab:hover {
+      background-color: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .sheet-tab.active {
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      border-color: #93c5fd;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.09);
+    }
+
+    .sheet-badge {
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      background-color: #cbd5e1;
+      color: #1e293b;
+    }
+
+    .sheet-tab.active .sheet-badge {
+      background-color: #2563eb;
+      color: #ffffff;
+    }
+
+    .sheet-badge.done {
+      background-color: #16a34a !important;
+      color: #ffffff !important;
+    }
+
+    /* Thẻ Tóm tắt Lý thuyết */
+    .knowledge-card {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Bảng dữ liệu thống kê chuẩn đề cương */
+    .stat-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin: 12px 0;
+      background: #ffffff;
+    }
+
+    .stat-table th,
+    .stat-table td {
+      border: 1.5px solid #475569;
+      padding: 8px 10px;
+      text-align: center;
+    }
+
+    .stat-table th {
+      background-color: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* Khung chứa Biểu đồ SVG */
+    .chart-frame {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 12px;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+
+    .chart-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Hiệu ứng nổi bật khi phần trăm trên biểu đồ tự động cập nhật */
+    @keyframes popBadge {
+      0% { transform: scale(0.85); opacity: 0.4; }
+      60% { transform: scale(1.14); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .svg-updated-label {
+      animation: popBadge 0.45s ease-out;
+      transform-origin: center;
+      transform-box: fill-box;
+    }
+
+    /* Canvas Pháo giấy Confetti */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Canvas Hiệu ứng Pháo giấy Confetti -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ========================================================================
+       HEADER TRANG TRỌNG + STICKY TOOLBAR CHUẨN LỚP TOÁN THẦY THỐNG
+       ======================================================================== -->
+  <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white border-b border-blue-900">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs font-extrabold tracking-wider uppercase">
+          LỚP TOÁN THẦY THỐNG
+        </div>
+        <h1 class="text-lg sm:text-xl md:text-2xl font-extrabold tracking-tight mt-1">
+          ÔN TẬP KIỂM TRA THƯỜNG XUYÊN LẦN 3
+        </h1>
+        <p class="text-xs sm:text-sm text-blue-200 font-medium mt-0.5">
+          Môn: Toán 7 – Thời gian: 20 phút &nbsp;|&nbsp; Nội dung: Chương III. Thống kê
+        </p>
+      </div>
+      <div class="bg-white/10 backdrop-blur rounded-xl px-4 py-2.5 border border-white/15 text-xs text-blue-100 max-w-xs">
+        <div class="font-bold text-amber-300 mb-0.5">💡 Hướng dẫn làm bài:</div>
+        <div>Điền số hoặc từ khóa vào các ô trống (chấp nhận cả dấu <code class="text-white font-bold">,</code> và <code class="text-white font-bold">.</code> cho số thập phân) và chọn đáp án A, B, C, D.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thanh công cụ dính trên cùng (Sticky Toolbar) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5">
+      <!-- Hàng 1: Tiến độ + Các nút tiện ích Giáo viên -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5 pb-2 border-b border-slate-100">
+        <!-- Thanh tiến độ -->
+        <div class="flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-1.5 min-w-[250px] flex-1 sm:flex-initial">
+          <div class="w-full">
+            <div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-1">
+              <span>Tiến độ hoàn thành đúng:</span>
+              <span id="progress-counter" class="text-blue-700 font-extrabold">0 / 0 (0%)</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+              <div id="progress-bar" class="h-full bg-gradient-to-r from-blue-600 to-emerald-500 transition-all duration-300" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cụm nút tiện ích bên phải -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-view-all" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 transition cursor-pointer">
+            <span>👁️ Xem tất cả</span>
+          </button>
+
+          <button id="btn-teacher-mode" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 transition cursor-pointer">
+            <span id="teacher-mode-label">👨‍🏫 Chế độ Giáo viên (Hiện đáp án)</span>
+          </button>
+
+          <button id="btn-reset" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-700 border border-slate-300 hover:border-rose-300 transition cursor-pointer">
+            <span>🔄 Làm lại</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hàng 2: Điều hướng Tabs (Lý thuyết + 3 Sheets) -->
+      <nav class="flex items-center gap-2 overflow-x-auto pt-2 pb-0.5" aria-label="Điều hướng phần học">
+        <button type="button" class="sheet-tab active" data-target="tab-theory">
+          <span>📚 Tóm tắt Lý thuyết</span>
+        </button>
+        <button type="button" class="sheet-tab" data-target="sheet-1">
+          <span>📝 Sheet 1: Câu 1 – 4</span>
+          <span id="badge-sheet-1" class="sheet-badge">0/4</span>
+        </button>
+        <button type="button" class="sheet-tab" data-target="sheet-2">
+          <span>📊 Sheet 2: Câu 5 – 10</span>
+          <span id="badge-sheet-2" class="sheet-badge">0/6</span>
+        </button>
+        <button type="button" class="sheet-tab" data-target="sheet-3">
+          <span>🎯 Sheet 3: Câu 11, 13 – 15</span>
+          <span id="badge-sheet-3" class="sheet-badge">0/4</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Banner Thông báo phản hồi thông minh (Thay thế alert) -->
+  <div id="toast-banner" class="hidden max-w-6xl mx-auto px-3 sm:px-6 mt-4">
+    <div id="toast-inner" class="rounded-xl px-4 py-3 text-sm font-semibold flex items-center justify-between gap-3 border shadow-sm">
+      <span id="toast-msg"></span>
+      <button id="toast-close" type="button" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-white/80 hover:bg-white text-slate-700 border border-slate-200 cursor-pointer">
+        Đóng
+      </button>
+    </div>
+  </div>
+
+  <!-- Hộp thoại xác nhận Làm lại (Thay thế confirm) -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
+      <h3 class="text-lg font-extrabold text-slate-900">Làm lại toàn bộ bài ôn tập?</h3>
+      <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+        Tất cả các ô điền khuyết và phương án trắc nghiệm đã chọn sẽ được xóa trắng để em luyện tập lại từ đầu.
+      </p>
+      <div class="flex items-center justify-end gap-2.5 mt-5">
+        <button id="btn-cancel-reset" type="button" class="px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
+          Hủy bỏ
+        </button>
+        <button id="btn-confirm-reset" type="button" class="px-4 py-2 rounded-xl text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-sm cursor-pointer">
+          Đồng ý làm lại
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       NỘI DUNG CHÍNH: TAB LÝ THUYẾT + 3 SHEETS BÀI TẬP
+       ======================================================================== -->
+  <main class="max-w-6xl mx-auto px-3 sm:px-6 py-6 space-y-8">
+
+    <!-- ======================================================================
+         TAB 1: TÓM TẮT LÝ THUYẾT CHƯƠNG III – THỐNG KÊ
+         ====================================================================== -->
+    <section id="tab-theory" class="tab-panel active">
+      <div class="bg-gradient-to-r from-blue-50 via-indigo-50 to-emerald-50 border border-blue-200 rounded-2xl p-4 sm:p-5 mb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-blue-950">
+            📚 TÓM TẮT TRỌNG TÂM LÝ THUYẾT CHƯƠNG III – THỐNG KÊ (TOÁN 7)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+            Nắm vững 4 thẻ kiến thức cốt lõi dưới đây trước khi bước vào 3 Sheet bài tập điền khuyết thực hành.
+          </p>
+        </div>
+        <button id="btn-start-sheet1" type="button" class="self-start sm:self-auto px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition cursor-pointer">
+          Bắt đầu làm Sheet 1 &rarr;
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- THẺ 1: Phân loại dữ liệu & Tính hợp lý -->
+        <article class="knowledge-card">
+          <div>
+            <div class="flex items-center gap-2.5 mb-3">
+              <span class="w-8 h-8 rounded-xl bg-blue-600 text-white font-extrabold text-sm inline-flex items-center justify-center">1</span>
+              <h3 class="text-base font-extrabold text-slate-900">Phân loại dữ liệu &amp; Tính hợp lý của dữ liệu</h3>
+            </div>
+
+            <div class="space-y-2.5 text-sm text-slate-700 leading-relaxed">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="font-bold text-blue-900 mb-1">• Phân loại dữ liệu thống kê:</div>
+                <div><strong>+ Số liệu (dữ liệu định lượng):</strong> Biểu diễn bằng các con số thực tế (nhiệt độ, lượng mưa, doanh thu, số giờ tự học...).</div>
+                <div class="mt-1"><strong>+ Dữ liệu không là số (dữ liệu định tính):</strong> Tên môn thể thao, phương tiện đi học, mức xếp loại học lực (<em>Đạt, Khá, Giỏi, Xuất sắc</em>)...</div>
+              </div>
+
+              <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200">
+                <div class="font-bold text-amber-950 mb-1">• 3 Tiêu chí vàng kiểm tra tính hợp lý của dữ liệu:</div>
+                <ul class="list-disc pl-5 space-y-1 text-slate-800">
+                  <li><strong>Đúng định dạng đối tượng:</strong> Số người, số học sinh, số cuốn sách... bắt buộc phải là <strong>SỐ TỰ NHIÊN</strong>. <span class="text-rose-700 font-semibold">(VD: Tính ra 40 &middot; 12% = 4,8 học sinh &rArr; Dữ liệu KHÔNG hợp lý!)</span></li>
+                  <li><strong>Nằm trong phạm vi cho phép:</strong> Tỉ lệ phần trăm từng thành phần luôn từ <strong>0% đến 100%</strong>.</li>
+                  <li><strong>Tổng tỉ lệ thành phần:</strong> Tất cả các phần trên cùng một biểu đồ quạt tròn cộng lại phải đúng bằng <strong>100%</strong>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- THẺ 2: Biểu đồ hình quạt tròn -->
+        <article class="knowledge-card">
+          <div>
+            <div class="flex items-center gap-2.5 mb-3">
+              <span class="w-8 h-8 rounded-xl bg-orange-500 text-white font-extrabold text-sm inline-flex items-center justify-center">2</span>
+              <h3 class="text-base font-extrabold text-slate-900">Biểu đồ hình quạt tròn &amp; Hệ thống công thức</h3>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+              <div class="sm:col-span-5">
+                <div id="svg-theory-pie" class="bg-slate-50 border border-slate-200 rounded-xl p-2"></div>
+              </div>
+              <div class="sm:col-span-7 text-sm text-slate-700 space-y-2">
+                <div>
+                  <strong>• Công dụng:</strong> Biểu diễn <strong>TỈ LỆ PHẦN TRĂM</strong> của từng bộ phận so với toàn thể (cả hình tròn ứng với <strong>100%</strong> hay <strong>360&deg;</strong>).
+                </div>
+                <div class="p-2.5 rounded-xl bg-blue-50/70 border border-blue-100 space-y-1.5 text-xs sm:text-sm">
+                  <div><strong>1) Tỉ lệ phần còn lại:</strong> <span class="font-semibold text-blue-900">p = 100% &minus; (p<sub>1</sub> + p<sub>2</sub> + &hellip;)</span></div>
+                  <div>
+                    <strong>2) Tìm giá trị của a% trong tổng N:</strong><br />
+                    Giá trị = N &middot; a% =
+                    <span class="fraction"><span class="fraction-num">N &middot; a</span><span class="fraction-den">100</span></span>
+                  </div>
+                  <div>
+                    <strong>3) Tìm tổng N khi biết giá trị M ứng với a%:</strong><br />
+                    N = M : a% =
+                    <span class="fraction"><span class="fraction-num">M &middot; 100</span><span class="fraction-den">a</span></span>
+                  </div>
+                  <div>
+                    <strong>4) Bài toán hiệu hai phần:</strong> Phần A (a%) hơn phần B (b%) là D đơn vị &rArr; <strong>Tổng N = D : (a% &minus; b%)</strong>.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- THẺ 3: Biểu đồ đoạn thẳng -->
+        <article class="knowledge-card">
+          <div>
+            <div class="flex items-center gap-2.5 mb-3">
+              <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-extrabold text-sm inline-flex items-center justify-center">3</span>
+              <h3 class="text-base font-extrabold text-slate-900">Biểu đồ đoạn thẳng (Xu hướng theo thời gian)</h3>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+              <div class="sm:col-span-5">
+                <div id="svg-theory-line" class="bg-slate-50 border border-slate-200 rounded-xl p-2"></div>
+              </div>
+              <div class="sm:col-span-7 text-sm text-slate-700 space-y-2 leading-relaxed">
+                <div>
+                  <strong>• Công dụng:</strong> Biểu diễn <strong>SỰ THAY ĐỔI</strong> của một đại lượng theo <strong>THỜI GIAN</strong> (qua các tháng, các quý, các năm...).
+                </div>
+                <div>
+                  <strong>• Cấu tạo chuẩn:</strong>
+                  <ul class="list-disc pl-5 mt-0.5 space-y-0.5">
+                    <li><strong>Trục ngang:</strong> Biểu diễn các mốc thời gian.</li>
+                    <li><strong>Trục đứng:</strong> Biểu diễn độ lớn của đại lượng.</li>
+                    <li>Mỗi điểm xác định một giá trị và nối liên tiếp bằng các đoạn thẳng.</li>
+                  </ul>
+                </div>
+                <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm">
+                  <strong>• Đọc cực trị &amp; độ chênh lệch:</strong> Điểm cao nhất / thấp nhất ứng với giá trị lớn nhất / nhỏ nhất. Độ chênh lệch giữa hai thời điểm là <strong>|y<sub>2</sub> &minus; y<sub>1</sub>|</strong>.
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- THẺ 4: Quy tắc chọn biểu đồ & Tỉ lệ tăng/giảm (%) -->
+        <article class="knowledge-card">
+          <div>
+            <div class="flex items-center gap-2.5 mb-3">
+              <span class="w-8 h-8 rounded-xl bg-purple-600 text-white font-extrabold text-sm inline-flex items-center justify-center">4</span>
+              <h3 class="text-base font-extrabold text-slate-900">Quy tắc chọn biểu đồ &amp; Công thức tỉ lệ tăng (%)</h3>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs sm:text-sm border-collapse border border-slate-300 rounded-lg overflow-hidden">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-900 font-bold">
+                    <th class="border border-slate-300 px-2.5 py-1.5 text-left">Loại biểu đồ</th>
+                    <th class="border border-slate-300 px-2.5 py-1.5 text-left">Dấu hiệu nhận biết chọn ngay</th>
+                  </tr>
+                </thead>
+                <tbody class="text-slate-700">
+                  <tr>
+                    <td class="border border-slate-300 px-2.5 py-1.5 font-bold text-blue-800">Biểu đồ đoạn thẳng</td>
+                    <td class="border border-slate-300 px-2.5 py-1.5">Sự thay đổi của <strong>1 đại lượng theo thời gian</strong> (ưu tiên số 1 khi có mặt trong đáp án).</td>
+                  </tr>
+                  <tr class="bg-slate-50/70">
+                    <td class="border border-slate-300 px-2.5 py-1.5 font-bold text-orange-700">Biểu đồ quạt tròn</td>
+                    <td class="border border-slate-300 px-2.5 py-1.5">Biểu diễn <strong>tỉ lệ phần trăm (%)</strong> các phần trong một tổng thể.</td>
+                  </tr>
+                  <tr>
+                    <td class="border border-slate-300 px-2.5 py-1.5 font-bold text-emerald-800">Biểu đồ cột kép</td>
+                    <td class="border border-slate-300 px-2.5 py-1.5">So sánh trực quan <strong>2 tập dữ liệu</strong> cùng loại.</td>
+                  </tr>
+                  <tr class="bg-slate-50/70">
+                    <td class="border border-slate-300 px-2.5 py-1.5 font-bold text-purple-800">Biểu đồ tranh</td>
+                    <td class="border border-slate-300 px-2.5 py-1.5">Dùng hình ảnh biểu diễn số lượng 1 đối tượng (chọn khi đáp án không có biểu đồ cột/đoạn thẳng).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="mt-3 p-2.5 rounded-xl bg-purple-50 border border-purple-200 text-xs sm:text-sm text-purple-950 font-medium">
+              <strong>• Công thức tính phần trăm tăng thêm của A so với mức trung bình TB:</strong>
+              <div class="mt-1 font-bold text-center">
+                Tỉ lệ tăng (%) =
+                <span class="fraction">
+                  <span class="fraction-num">A &minus; TB</span>
+                  <span class="fraction-den">TB</span>
+                </span>
+                &middot; 100%
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SHEET 1: CÂU 1 – 4 (CHỌN BIỂU ĐỒ & TỔNG TỈ LỆ QUẠT TRÒN)
+         ====================================================================== -->
+    <section id="sheet-1" class="tab-panel" data-sheet-id="sheet-1">
+      <div class="bg-gradient-to-r from-blue-50 to-sky-50 border border-blue-200 rounded-2xl p-4 mb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-blue-950">📝 SHEET 1: NHẬN DIỆN BIỂU ĐỒ THÍCH HỢP &amp; TỔNG TỈ LỆ QUẠT TRÒN (CÂU 1 – 4)</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Hoàn thành phần giải thích điền khuyết ở cột phải và chọn phương án đúng A, B, C hoặc D ở cột trái.</p>
+        </div>
+        <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-white text-blue-800 border border-blue-200 self-start sm:self-auto">
+          4 câu hỏi
+        </span>
+      </div>
+
+      <!-- CÂU 1 -->
+      <article class="question-card" data-qcard="q1">
+        <div class="q-grid">
+          <div class="q-col-left">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-blue-100 text-blue-900 text-xs font-extrabold">Câu 1</span>
+              <span class="q-status text-xs font-bold text-slate-400">Chưa hoàn thành</span>
+            </div>
+            <div class="step-line font-semibold text-slate-900">
+              Để biểu diễn sự thay đổi số lượng học sinh tham gia câu lạc bộ thể thao qua từng năm từ 2022 đến 2026, loại biểu đồ nào thích hợp nhất?
+            </div>
+            <div class="mcq-options" data-mcq data-answer="B">
+              <button type="button" class="mcq-btn" data-opt="A"><span class="mcq-letter">A</span><span>Biểu đồ hình quạt tròn.</span></button>
+              <button type="button" class="mcq-btn" data-opt="B"><span class="mcq-letter">B</span><span>Biểu đồ tranh.</span></button>
+              <button type="button" class="mcq-btn" data-opt="C"><span class="mcq-letter">C</span><span>Biểu đồ cột kép.</span></button>
+              <button type="button" class="mcq-btn" data-opt="D"><span class="mcq-letter">D</span><span>Cả A và B.</span></button>
+            </div>
+          </div>
+
+          <div class="q-col-right">
+            <h4><span>Lời giải điền khuyết • Câu 1</span></h4>
+            <div class="step-line">
+              • Biểu đồ hình quạt tròn chỉ biểu diễn tỉ lệ <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="100" />% các phần trong một tổng thể, không biểu diễn số lượng cụ thể qua từng năm.
+            </div>
+            <div class="step-line">
+              • Biểu đồ cột kép dùng để so sánh <input type="text" class="math-input w-xs" placeholder="" autocomplete="off" spellcheck="false" data-answer="2|hai" /> dãy dữ liệu cùng loại, trong khi đề bài chỉ có <input type="text" class="math-input w-xs" placeholder="" autocomplete="off" spellcheck="false" data-answer="1|một" /> đối tượng khảo sát.
+            </div>
+            <div class="step-line">
+              • Do trong 4 đáp án không có biểu đồ đoạn thẳng hay biểu đồ cột đơn, loại biểu đồ dùng hình ảnh biểu diễn được số lượng học sinh qua từng năm là biểu đồ <input type="text" class="math-input w-md" placeholder="" autocomplete="off" spellcheck="false" data-answer="tranh" />.
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CÂU 2 -->
+      <article class="question-card" data-qcard="q2">
+        <div class="q-grid">
+          <div class="q-col-left">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-blue-100 text-blue-900 text-xs font-extrabold">Câu 2</span>
+              <span class="q-status text-xs font-bold text-slate-400">Chưa hoàn thành</span>
+            </div>
+            <div class="step-line font-semibold text-slate-900">
+              Để biểu diễn sự thay đổi lượng mưa trung bình các tháng năm 2025, loại biểu đồ nào thích hợp nhất?
+            </div>
+            <div class="mcq-options" data-mcq data-answer="B">
+              <button type="button" class="mcq-btn" data-opt="A"><span class="mcq-letter">A</span><span>Biểu đồ hình quạt tròn.</span></button>
+              <button type="button" class="mcq-btn" data-opt="B"><span class="mcq-letter">B</span><span>Biểu đồ đoạn thẳng.</span></button>
+              <button type="button" class="mcq-btn" data-opt="C"><span class="mcq-letter">C</span><span>Biểu đồ cột kép.</span></button>
+              <button type="button" class="mcq-btn" data-opt="D"><span class="mcq-letter">D</span><span>Khác.</span></button>
+            </div>
+          </div>
+
+          <div class="q-col-right">
+            <h4><span>Lời giải điền khuyết • Câu 2</span></h4>
+            <div class="step-line">
+              • Đại lượng khảo sát là lượng mưa trung bình thay đổi theo thời gian (các tháng năm <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="2025" />).
+            </div>
+            <div class="step-line">
+              • Để biểu diễn sự thay đổi của <input type="text" class="math-input w-xs" placeholder="" autocomplete="off" spellcheck="false" data-answer="1|một" /> đại lượng theo thời gian, biểu đồ thích hợp nhất là biểu đồ <input type="text" class="math-input w-lg" placeholder="" autocomplete="off" spellcheck="false" data-answer="đoạn thẳng" />.
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CÂU 3 -->
+      <article class="question-card" data-qcard="q3">
+        <div class="q-grid">
+          <div class="q-col-left">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-blue-100 text-blue-900 text-xs font-extrabold">Câu 3</span>
+              <span class="q-status text-xs font-bold text-slate-400">Chưa hoàn thành</span>
+            </div>
+            <div class="step-line font-semibold text-slate-900">
+              Để biểu diễn sự thay đổi số lượng học sinh tham gia câu lạc bộ qua từng năm học, loại biểu đồ nào thích hợp nhất?
+            </div>
+            <div class="mcq-options" data-mcq data-answer="A">
+              <button type="button" class="mcq-btn" data-opt="A"><span class="mcq-letter">A</span><span>Biểu đồ đoạn thẳng.</span></button>
+              <button type="button" class="mcq-btn" data-opt="B"><span class="mcq-letter">B</span><span>Biểu đồ tranh.</span></button>
+              <button type="button" class="mcq-btn" data-opt="C"><span class="mcq-letter">C</span><span>Biểu đồ cột kép.</span></button>
+              <button type="button" class="mcq-btn" data-opt="D"><span class="mcq-letter">D</span><span>Biểu đồ hình quạt tròn.</span></button>
+            </div>
+          </div>
+
+          <div class="q-col-right">
+            <h4><span>Lời giải điền khuyết • Câu 3</span></h4>
+            <div class="step-line">
+              • Đề bài yêu cầu thể hiện rõ xu hướng thay đổi của số lượng học sinh qua từng năm học và trong 4 phương án đã có sẵn <strong>biểu đồ đoạn thẳng</strong>.
+            </div>
+            <div class="step-line">
+              • Vậy phương án thích hợp nhất là đáp án <input type="text" class="math-input w-xs" placeholder="" autocomplete="off" spellcheck="false" data-answer="A" />.
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CÂU 4 (Có biểu đồ quạt tròn màu sắc tự động cập nhật ?% -> 15%) -->
+      <article class="question-card" data-qcard="q4">
+        <div class="q-grid">
+          <div class="q-col-left">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-blue-100 text-blue-900 text-xs font-extrabold">Câu 4</span>
+              <span class="q-status text-xs font-bold text-slate-400">Chưa hoàn thành</span>
+            </div>
+            <div class="step-line font-semibold text-slate-900">
+              Trong một biểu đồ quạt tròn biểu diễn tỉ lệ phần trăm các môn thể thao yêu thích (Bóng đá, bóng rổ, cầu lông, bơi lội) của học sinh lớp 7A: Bóng đá chiếm 40%, Bóng rổ chiếm 25%, Cầu lông chiếm 20%. Phần trăm học sinh yêu thích Bơi lội là bao nhiêu?
+            </div>
+
+            <!-- Biểu đồ quạt tròn màu sắc phụ trợ Câu 4 -->
+            <div class="chart-frame">
+              <div class="text-xs font-extrabold text-center text-slate-700 uppercase tracking-wide mb-1">
+                Tỉ lệ môn thể thao yêu thích của lớp 7A
+              </div>
+              <div id="chart-q4"></div>
+            </div>
+
+            <div class="mcq-options" data-mcq data-answer="B">
+              <button type="button" class="mcq-btn" data-opt="A"><span class="mcq-letter">A</span><span>10%.</span></button>
+              <button type="button" class="mcq-btn" data-opt="B"><span class="mcq-letter">B</span><span>15%.</span></button>
+              <button type="button" class="mcq-btn" data-opt="C"><span class="mcq-letter">C</span><span>20%.</span></button>
+              <button type="button" class="mcq-btn" data-opt="D"><span class="mcq-letter">D</span><span>25%.</span></button>
+            </div>
+          </div>
+
+          <div class="q-col-right">
+            <h4><span>Lời giải điền khuyết • Câu 4</span></h4>
+            <div class="theory-box">
+              <strong>Quy tắc tổng tỉ lệ quạt tròn:</strong> Tổng tỉ lệ phần trăm của tất cả các hình quạt trong cùng một biểu đồ luôn bằng <strong>100%</strong>.
+            </div>
+            <div class="step-line">
+              • Tổng tỉ lệ 3 môn Bóng đá, Bóng rổ, Cầu lông là:
+            </div>
+            <div class="step-line font-semibold">
+              40% + <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="25" />% + <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="20" />% = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="85" />%.
+            </div>
+            <div class="step-line">
+              • Phần trăm học sinh yêu thích Bơi lội là:
+            </div>
+            <div class="step-line font-semibold">
+              100% &minus; <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="85" />% = <input type="text" id="inp-q4-swim" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="15" />%.
+            </div>
+            <div class="text-xs text-purple-700 font-medium mt-2">
+              ✨ Khi em điền đúng kết quả cuối cùng, lát quạt màu tím bên trái sẽ tự động hiện số phần trăm!
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ======================================================================
+         SHEET 2: CÂU 5 – 10 (BIỂU ĐỒ QUẠT TRÒN & BIỂU ĐỒ ĐOẠN THẲNG)
+         ====================================================================== -->
+    <section id="sheet-2" class="tab-panel" data-sheet-id="sheet-2">
+      <div class="bg-gradient-to-r from-orange-50 to-amber-50 border border-orange-200 rounded-2xl p-4 mb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-orange-950">📊 SHEET 2: ĐỌC &amp; KHAI THÁC BIỂU ĐỒ QUẠT TRÒN, BIỂU ĐỒ ĐOẠN THẲNG (CÂU 5 – 10)</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Quan sát kỹ hai biểu đồ màu sắc chuẩn xác theo đề cương gốc để trả lời các câu hỏi từ Câu 5 đến Câu 10.</p>
+        </div>
+        <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-white text-orange-800 border border-orange-200 self-start sm:self-auto">
+          6 câu hỏi
+        </span>
+      </div>
+
+      <!-- KHUNG BIỂU ĐỒ CHÍNH 1: DÙNG CHUNG CHO CÂU 5, 6, 7, 8 -->
+      <div class="bg-white border-2 border-blue-200 rounded-2xl p-4 sm:p-5 mb-5 shadow-sm">
+        <div class="text-sm font-bold italic text-blue-900 mb-3">
+          Dựa vào biểu đồ sau để trả lời các câu hỏi 5, 6, 7, 8:
+        </div>
+        <div class="max-w-2xl mx-auto border border-slate-300 rounded-xl p-4 bg-slate-50/40">
+          <h3 class="text-sm sm:text-base font-extrabold text-center text-slate-900 uppercase tracking-wide">
+            TỈ LỆ XẾP LOẠI HỌC LỰC CUỐI KÌ I CỦA HỌC SINH KHỐI 7
+          </h3>
+          <!-- Dòng chú giải ngang có ô vuông màu sắc rõ nét -->
+          <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6 mt-2.5 mb-2 text-xs sm:text-sm font-bold text-slate-800">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-xs inline-block" style="background:#2563eb;"></span>Đạt</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-xs inline-block" style="background:#f97316;"></span>Khá</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-xs inline-block" style="background:#10b981;"></span>Giỏi</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-xs inline-block" style="background:#8b5cf6;"></span>Xuất sắc</span>
+          </div>
+          <div id="chart-q5-8" class="max-w-md mx-auto"></div>
+        </div>
+      </div>
+
+      <!-- CÂU 5 -->
+      <article class="question-card" data-qcard="q5">
+        <div class="q-grid">
+          <div class="q-col-left">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-orange-100 text-orange-900 text-xs font-extrabold">Câu 5</span>
+              <span class="q-status text-xs font-bold text-slate-400">Chưa hoàn thành</span>
+            </div>
+            <div class="step-line font-semibold text-slate-900">
+              Có bao nhiêu đối tượng được biểu diễn?
+            </div>
+            <div class="mcq-options" data-mcq data-answer="D">
+              <button type="button" class="mcq-btn" data-opt="A"><span class="mcq-letter">A</span><span>1.</span></button>
+              <button type="button" class="mcq-btn" data-opt="B"><span class="mcq-letter">B</span><span>2.</span></button>
+              <button type="button" class="mcq-btn" data-opt="C"><span class="mcq-letter">C</span><span>3.</span></button>
+              <button type="button" class="mcq-btn" data-opt="D"><span class="mcq-letter">D</span><span>4.</span></button>
+            </div>
+          </div>
+
+          <div class="q-col-right">
+            <h4><span>Lời giải điền khuyết • Câu 5</span></h4>
+            <div class="step-line">
+              • Các mức học lực trên phần chú giải gồm: <strong>Đạt, Khá, Giỏi, Xuất sắc</strong>.
+            </div>
+            <div class="step-line font-semibold">
+              • Vậy có tất cả <input type="text" class="math-input w-xs" placeholder="" autocomplete="off" spellcheck="false" data-answer="4|bốn" /> đối tượng được biểu diễn trên biểu đồ.
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CÂU 6 -->
+      <article class="question-card" data-qcard="q6">
+        <div class="q-grid">
+          <div class="q-col-left">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-orange-100 text-orange-900 text-xs font-extrabold">Câu 6</span>
+              <span class="q-status text-xs font-bold text-slate-400">Chưa hoàn thành</span>
+            </div>
+            <div class="step-line font-semibold text-slate-900">
+              Học lực nào có tỉ lệ học sinh đạt được nhiều nhất?
+            </div>
+            <div class="mcq-options" data-mcq data-answer="B">
+              <button type="button" class="mcq-btn" data-opt="A"><span class="mcq-letter">A</span><span>Giỏi</span></button>
+              <button type="button" class="mcq-btn" data-opt="B"><span class="mcq-letter">B</span><span>Khá</span></button>
+              <button type="button" class="mcq-btn" data-opt="C"><span class="mcq-letter">C</span><span>Xuất sắc</span></button>
+              <button type="button" class="mcq-btn" data-opt="D"><span class="mcq-letter">D</span><span>Đạt</span></button>
+            </div>
+          </div>
+
+          <div class="q-col-right">
+            <h4><span>Lời giải điền khuyết • Câu 6</span></h4>
+            <div class="step-line">
+              • So sánh các tỉ lệ phần trăm trên biểu đồ:
+              <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="35" />% &gt; 30% &gt; <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="5" />%.
+            </div>
+            <div class="step-line font-semibold">
+              • Tỉ lệ lớn nhất là <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="35" />% (hình quạt màu cam) tương ứng với mức học lực <input type="text" class="math-input w-md" placeholder="" autocomplete="off" spellcheck="false" data-answer="Khá" />.
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CÂU 7 -->
+      <article class="question-card" data-qcard="q7">
+        <div class="q-grid">
+          <div class="q-col-left">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-orange-100 text-orange-900 text-xs font-extrabold">Câu 7</span>
+              <span class="q-status text-xs font-bold text-slate-400">Chưa hoàn thành</span>
+            </div>
+            <div class="step-line font-semibold text-slate-900">
+              Biết khối 7 của trường có 460 học sinh. Số học sinh học lực khá bằng bao nhiêu?
+            </div>
+            <div class="mcq-options" data-mcq data-answer="A">
+              <button type="button" class="mcq-btn" data-opt="A"><span class="mcq-letter">A</span><span>161</span></button>
+              <button type="button" class="mcq-btn" data-opt="B"><span class="mcq-letter">B</span><span>23</span></button>
+              <button type="button" class="mcq-btn" data-opt="C"><span class="mcq-letter">C</span><span>46</span></button>
+              <button type="button" class="mcq-btn" data-opt="D"><span class="mcq-letter">D</span><span>138</span></button>
+            </div>
+          </div>
+
+          <div class="q-col-right">
+            <h4><span>Lời giải điền khuyết • Câu 7</span></h4>
+            <div class="theory-box">
+              <strong>Công thức tìm giá trị của a% trong tổng N:</strong> Giá trị = N &middot; a% = <span class="fraction"><span class="fraction-num">N &middot; a</span><span class="fraction-den">100</span></span>.
+            </div>
+            <div class="step-line">
+              • Tỉ lệ học sinh đạt học lực Khá là <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="35" />%.
+            </div>
+            <div class="step-line font-semibold">
+              • Số học sinh học lực Khá của khối 7 là:
+              460 &middot; <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="35" />% =
+              <span class="fraction">
+                <span class="fraction-num"><input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="460" /> &middot; 35</span>
+                <span class="fraction-den">100</span>
+              </span>
+              = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="161" /> (học sinh).
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CÂU 8 -->
+      <article class="question-card" data-qcard="q8">
+        <div class="q-grid">
+          <div class="q-col-left">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-orange-100 text-orange-900 text-xs font-extrabold">Câu 8</span>
+              <span class="q-status text-xs font-bold text-slate-400">Chưa hoàn thành</span>
+            </div>
+            <div class="step-line font-semibold text-slate-900">
+              Tổng số học sinh học lực đạt và xuất sắc bằng bao nhiêu?
+            </div>
+            <div class="mcq-options" data-mcq data-answer="D">
+              <button type="button" class="mcq-btn" data-opt="A"><span class="mcq-letter">A</span><span>138</span></button>
+              <button type="button" class="mcq-btn" data-opt="B"><span class="mcq-letter">B</span><span>276</span></button>
+              <button type="button" class="mcq-btn" data-opt="C"><span class="mcq-letter">C</span><span>332</span></button>
+              <button type="button" class="mcq-btn" data-opt="D"><span class="mcq-letter">D</span><span>161</span></button>
+            </div>
+          </div>
+
+          <div class="q-col-right">
+            <h4><span>Lời giải điền khuyết • Câu 8</span></h4>
+            <div class="step-line">
+              • Số học sinh học lực Đạt (30%) là: 460 &middot; <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="30" />% = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="138" /> (học sinh).
+            </div>
+            <div class="step-line">
+              • Số học sinh học lực Xuất sắc (5%) là: 460 &middot; <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="5" />% = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="23" /> (học sinh).
+            </div>
+            <div class="step-line font-semibold">
+              • Tổng số học sinh học lực Đạt và Xuất sắc là:
+              <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="138" /> + <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="23" /> = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="161" /> (học sinh).
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- KHUNG BIỂU ĐỒ CHÍNH 2: BIỂU ĐỒ ĐOẠN THẲNG DÙNG CHO CÂU 9, 10 -->
+      <div class="bg-white border-2 border-emerald-200 rounded-2xl p-4 sm:p-5 mt-8 mb-5 shadow-sm">
+        <div class="text-sm font-bold italic text-emerald-950 mb-3">
+          Dùng biểu đồ thống kê sau để trả lời các câu hỏi 9, 10:
+        </div>
+        <div class="max-w-3xl mx-auto border border-slate-300 rounded-xl p-4 bg-white">
+          <h3 class="text-sm sm:text-base font-extrabold text-center text-slate-900 mb-2">
+            Nhiệt độ trung bình tại phường X nửa đầu năm 2025
+          </h3>
+          <div id="chart-q9-10"></div>
+        </div>
+      </div>
+
+      <!-- CÂU 9 -->
+      <article class="question-card" data-qcard="q9">
+        <div class="q-grid">
+          <div class="q-col-left">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold">Câu 9</span>
+              <span class="q-status text-xs font-bold text-slate-400">Chưa hoàn thành</span>
+            </div>
+            <div class="step-line font-semibold text-slate-900">
+              Tại thời điểm nào, nhiệt độ trung bình thấp nhất?
+            </div>
+            <div class="mcq-options" data-mcq data-answer="A">
+              <button type="button" class="mcq-btn" data-opt="A"><span class="mcq-letter">A</span><span>Tháng 1.</span></button>
+              <button type="button" class="mcq-btn" data-opt="B"><span class="mcq-letter">B</span><span>Tháng 6.</span></button>
+              <button type="button" class="mcq-btn" data-opt="C"><span class="mcq-letter">C</span><span>Tháng 2.</span></button>
+              <button type="button" class="mcq-btn" data-opt="D"><span class="mcq-letter">D</span><span>Tháng 5.</span></button>
+            </div>
+          </div>
+
+          <div class="q-col-right">
+            <h4><span>Lời giải điền khuyết • Câu 9</span></h4>
+            <div class="step-line">
+              • Quan sát điểm thấp nhất trên biểu đồ đoạn thẳng có giá trị bằng <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="18" /> tại thời điểm <strong>Tháng <input type="text" class="math-input w-xs" placeholder="" autocomplete="off" spellcheck="false" data-answer="1" /></strong>.
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CÂU 10 -->
+      <article class="question-card" data-qcard="q10">
+        <div class="q-grid">
+          <div class="q-col-left">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold">Câu 10</span>
+              <span class="q-status text-xs font-bold text-slate-400">Chưa hoàn thành</span>
+            </div>
+            <div class="step-line font-semibold text-slate-900">
+              Sự chênh lệch nhiệt độ trung bình lớn nhất vào khoảng thời gian nào?
+            </div>
+            <!-- Chấp nhận cả C và D do 27 - 23 = 4 và 31 - 27 = 4 -->
+            <div class="mcq-options mcq-1col" data-mcq data-answer="C,D">
+              <button type="button" class="mcq-btn" data-opt="A"><span class="mcq-letter">A</span><span>Từ tháng 1 đến tháng 2.</span></button>
+              <button type="button" class="mcq-btn" data-opt="B"><span class="mcq-letter">B</span><span>Từ tháng 2 đến tháng 3.</span></button>
+              <button type="button" class="mcq-btn" data-opt="C"><span class="mcq-letter">C</span><span>Từ tháng 3 đến tháng 4.</span></button>
+              <button type="button" class="mcq-btn" data-opt="D"><span class="mcq-letter">D</span><span>Từ tháng 4 đến tháng 5.</span></button>
+            </div>
+          </div>
+
+          <div class="q-col-right">
+            <h4><span>Lời giải điền khuyết • Câu 10</span></h4>
+            <div class="step-line">• Độ tăng từ tháng 1 đến tháng 2: 20 &minus; 18 = <input type="text" class="math-input w-xs" placeholder="" autocomplete="off" spellcheck="false" data-answer="2" />.</div>
+            <div class="step-line">• Độ tăng từ tháng 2 đến tháng 3: 23 &minus; 20 = <input type="text" class="math-input w-xs" placeholder="" autocomplete="off" spellcheck="false" data-answer="3" />.</div>
+            <div class="step-line">• Độ tăng từ tháng 3 đến tháng 4: 27 &minus; 23 = <input type="text" class="math-input w-xs" placeholder="" autocomplete="off" spellcheck="false" data-answer="4" />.</div>
+            <div class="step-line">• Độ tăng từ tháng 4 đến tháng 5: 31 &minus; 27 = <input type="text" class="math-input w-xs" placeholder="" autocomplete="off" spellcheck="false" data-answer="4" />.</div>
+            <div class="mt-2 p-2.5 rounded-xl bg-sky-50 border border-sky-200 text-xs text-sky-900 font-medium">
+              📌 <strong>Ghi chú sư phạm:</strong> Theo số liệu biểu đồ gốc (18, 20, 23, 27, 31, 33), cả hai giai đoạn <strong>Tháng 3 &rarr; 4</strong> và <strong>Tháng 4 &rarr; 5</strong> đều có mức chênh lệch lớn nhất là <strong>4</strong> nên chọn <strong>C</strong> hoặc <strong>D</strong> đều được tính điểm tối đa!
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ======================================================================
+         SHEET 3: CÂU 11, CÂU 13, CÂU 14, CÂU 15 (GIỮ ĐÚNG SỐ CÂU ĐỀ GỐC)
+         ====================================================================== -->
+    <section id="sheet-3" class="tab-panel" data-sheet-id="sheet-3">
+      <div class="bg-gradient-to-r from-purple-50 to-indigo-50 border border-purple-200 rounded-2xl p-4 mb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-purple-950">🎯 SHEET 3: VẬN DỤNG THỰC TẾ &amp; TÍNH HỢP LÝ CỦA DỮ LIỆU (CÂU 11, 13 – 15)</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Giữ nguyên thứ tự đánh số Câu 11, Câu 13, Câu 14, Câu 15 đúng theo đề cương gốc để đối chiếu dễ dàng.</p>
+        </div>
+        <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-white text-purple-800 border border-purple-200 self-start sm:self-auto">
+          4 bài toán vận dụng
+        </span>
+      </div>
+
+      <!-- CÂU 11 (Biểu đồ quạt tròn 4 màu, tự động cập nhật ?% -> 15%) -->
+      <article class="question-card" data-qcard="q11">
+        <div class="q-grid">
+          <div class="q-col-left">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-purple-100 text-purple-900 text-xs font-extrabold">Câu 11</span>
+              <span class="q-status text-xs font-bold text-slate-400">Chưa hoàn thành</span>
+            </div>
+            <div class="step-line font-semibold text-slate-900">
+              Một cuộc khảo sát về phương tiện đi học của học sinh khối 7 được biểu diễn trên biểu đồ hình quạt tròn sau:
+            </div>
+
+            <div class="chart-frame">
+              <div id="chart-q11"></div>
+            </div>
+
+            <div class="step-line font-semibold text-slate-900 mt-3">
+              Biết rằng số học sinh đi xe đạp nhiều hơn số học sinh được bố mẹ đưa đón là 90 bạn. Tổng số học sinh khối 7 tham gia khảo sát là bao nhiêu?
+            </div>
+
+            <div class="mcq-options" data-mcq data-answer="A">
+              <button type="button" class="mcq-btn" data-opt="A"><span class="mcq-letter">A</span><span>300 học sinh.</span></button>
+              <button type="button" class="mcq-btn" data-opt="B"><span class="mcq-letter">B</span><span>360 học sinh.</span></button>
+              <button type="button" class="mcq-btn" data-opt="C"><span class="mcq-letter">C</span><span>400 học sinh.</span></button>
+              <button type="button" class="mcq-btn" data-opt="D"><span class="mcq-letter">D</span><span>450 học sinh.</span></button>
+            </div>
+          </div>
+
+          <div class="q-col-right">
+            <h4><span>Lời giải điền khuyết • Câu 11</span></h4>
+            <div class="theory-box">
+              <strong>Bài toán biết hiệu hai phần:</strong> Nếu phần A (a%) nhiều hơn phần B (b%) là D bạn thì Tổng số học sinh là <strong>N = D : (a% &minus; b%)</strong>.
+            </div>
+            <div class="step-line">
+              • Tỉ lệ học sinh được bố mẹ đưa đón:
+            </div>
+            <div class="step-line font-semibold">
+              100% &minus; (25% + 45% + 15%) = <input type="text" id="inp-q11-parent" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="15" />%.
+            </div>
+            <div class="step-line">
+              • Tỉ lệ học sinh đi xe đạp nhiều hơn bố mẹ đưa đón là:
+            </div>
+            <div class="step-line font-semibold">
+              <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="45" />% &minus; <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="15" />% = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="30" />%.
+            </div>
+            <div class="step-line">
+              • Tổng số học sinh khối 7 tham gia khảo sát là:
+            </div>
+            <div class="step-line font-semibold">
+              90 : <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="30" />% = <input type="text" class="math-input w-md" placeholder="" autocomplete="off" spellcheck="false" data-answer="300" /> (học sinh).
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CÂU 13 (Giữ đúng nhãn Câu 13 theo đề cương gốc) -->
+      <article class="question-card" data-qcard="q13">
+        <div class="q-grid">
+          <div class="q-col-left">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-purple-100 text-purple-900 text-xs font-extrabold">Câu 13</span>
+              <span class="q-status text-xs font-bold text-slate-400">Chưa hoàn thành</span>
+            </div>
+            <div class="step-line font-semibold text-slate-900">
+              Lớp 7A có 40 học sinh. Trong một lần khảo sát về số giờ tự học mỗi ngày tại nhà của các bạn trong lớp, lớp trưởng thu được bảng dữ liệu tỉ lệ phần trăm như sau:
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="stat-table">
+                <thead>
+                  <tr>
+                    <th>Thời gian tự học</th>
+                    <th>Dưới 1 giờ</th>
+                    <th>Từ 1 giờ đến 2 giờ</th>
+                    <th>Trên 2 giờ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="font-bold bg-slate-50">Tỉ lệ phần trăm</td>
+                    <td class="font-semibold text-blue-700">12%</td>
+                    <td class="font-semibold">50%</td>
+                    <td class="font-semibold">38%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="step-line font-semibold text-slate-900">
+              Nhận xét nào sau đây về tính hợp lý của bảng dữ liệu trên là <strong>đúng</strong>?
+            </div>
+
+            <div class="mcq-options mcq-1col" data-mcq data-answer="B">
+              <button type="button" class="mcq-btn" data-opt="A"><span class="mcq-letter">A</span><span>Bảng dữ liệu hoàn toàn hợp lý vì tổng các tỉ lệ phần trăm bằng 100%.</span></button>
+              <button type="button" class="mcq-btn" data-opt="B"><span class="mcq-letter">B</span><span>Bảng dữ liệu không hợp lý vì số học sinh tương ứng với mỗi mức không phải là số tự nhiên.</span></button>
+              <button type="button" class="mcq-btn" data-opt="C"><span class="mcq-letter">C</span><span>Bảng dữ liệu không hợp lý vì tổng số học sinh tính ra vượt quá 40 bạn.</span></button>
+              <button type="button" class="mcq-btn" data-opt="D"><span class="mcq-letter">D</span><span>Bảng dữ liệu không hợp lý vì không có nhóm học sinh nào tự học 0 giờ.</span></button>
+            </div>
+          </div>
+
+          <div class="q-col-right">
+            <h4><span>Lời giải điền khuyết • Câu 13</span></h4>
+            <div class="theory-box">
+              <strong>Lưu ý kiểm tra tính hợp lý:</strong> Số học sinh luôn phải là một <strong>số tự nhiên</strong> ($\in \mathbb{N}$). Dù tổng tỉ lệ bằng 100% nhưng nếu nhân với sĩ số lớp ra số thập phân thì dữ liệu vẫn bị sai!
+            </div>
+            <div class="step-line">
+              • Số học sinh tự học dưới 1 giờ là:
+            </div>
+            <div class="step-line font-semibold">
+              40 &middot; <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="12" />% = <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="4,8|4.8" /> (học sinh).
+            </div>
+            <div class="step-line">
+              • Vì số học sinh bắt buộc phải là một số tự nhiên nên dữ liệu trên là <strong>không hợp lý</strong> (chọn đáp án <input type="text" class="math-input w-xs" placeholder="" autocomplete="off" spellcheck="false" data-answer="B" />).
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CÂU 14 (Kèm biểu đồ quạt tròn 3 màu sắc trực quan, tự cập nhật ?% -> 25%) -->
+      <article class="question-card" data-qcard="q14">
+        <div class="q-grid">
+          <div class="q-col-left">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-purple-100 text-purple-900 text-xs font-extrabold">Câu 14</span>
+              <span class="q-status text-xs font-bold text-slate-400">Chưa hoàn thành</span>
+            </div>
+            <div class="step-line font-semibold text-slate-900">
+              Một biểu đồ hình quạt tròn biểu diễn tỉ lệ các loại sách trong thư viện của một trường THCS gồm: Sách giáo khoa chiếm 35%, Sách tham khảo chiếm 40%, phần còn lại là Truyện thiếu nhi. Biết tổng số sách trong thư viện là 2 000 cuốn. Hỏi số lượng Sách giáo khoa nhiều hơn Truyện thiếu nhi bao nhiêu cuốn?
+            </div>
+
+            <div class="chart-frame">
+              <div class="text-xs font-extrabold text-center text-slate-700 uppercase tracking-wide mb-1">
+                Tỉ lệ các loại sách trong thư viện trường THCS
+              </div>
+              <div id="chart-q14"></div>
+            </div>
+
+            <div class="mcq-options" data-mcq data-answer="A">
+              <button type="button" class="mcq-btn" data-opt="A"><span class="mcq-letter">A</span><span>200 cuốn.</span></button>
+              <button type="button" class="mcq-btn" data-opt="B"><span class="mcq-letter">B</span><span>100 cuốn.</span></button>
+              <button type="button" class="mcq-btn" data-opt="C"><span class="mcq-letter">C</span><span>300 cuốn.</span></button>
+              <button type="button" class="mcq-btn" data-opt="D"><span class="mcq-letter">D</span><span>500 cuốn.</span></button>
+            </div>
+          </div>
+
+          <div class="q-col-right">
+            <h4><span>Lời giải điền khuyết • Câu 14</span></h4>
+            <div class="step-line">
+              • Tỉ lệ Truyện thiếu nhi chiếm:
+              100% &minus; (35% + <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="40" />%) = <input type="text" id="inp-q14-comic" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="25" />%.
+            </div>
+            <div class="step-line">
+              • Số lượng Sách giáo khoa:
+              2 000 &middot; <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="35" />% = <input type="text" class="math-input w-md" placeholder="" autocomplete="off" spellcheck="false" data-answer="700" /> (cuốn).
+            </div>
+            <div class="step-line">
+              • Số lượng Truyện thiếu nhi:
+              2 000 &middot; <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="25" />% = <input type="text" class="math-input w-md" placeholder="" autocomplete="off" spellcheck="false" data-answer="500" /> (cuốn).
+            </div>
+            <div class="step-line font-semibold">
+              • Số lượng Sách giáo khoa nhiều hơn Truyện thiếu nhi là:
+              <input type="text" class="math-input w-md" placeholder="" autocomplete="off" spellcheck="false" data-answer="700" /> &minus; <input type="text" class="math-input w-md" placeholder="" autocomplete="off" spellcheck="false" data-answer="500" /> = <input type="text" class="math-input w-md" placeholder="" autocomplete="off" spellcheck="false" data-answer="200" /> (cuốn).
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CÂU 15 (Bảng doanh thu 4 quý & Phân số xếp chồng đục lỗ) -->
+      <article class="question-card" data-qcard="q15">
+        <div class="q-grid">
+          <div class="q-col-left">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-purple-100 text-purple-900 text-xs font-extrabold">Câu 15</span>
+              <span class="q-status text-xs font-bold text-slate-400">Chưa hoàn thành</span>
+            </div>
+            <div class="step-line font-semibold text-slate-900">
+              Một cửa hàng thống kê doanh thu (triệu đồng) trong 4 quý của năm:
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="stat-table">
+                <thead>
+                  <tr>
+                    <th>Quý</th>
+                    <th>Quý I</th>
+                    <th>Quý II</th>
+                    <th>Quý III</th>
+                    <th>Quý IV</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="font-bold bg-slate-50">Doanh thu</td>
+                    <td class="font-semibold">120</td>
+                    <td class="font-semibold">150</td>
+                    <td class="font-semibold">135</td>
+                    <td class="font-bold text-blue-700">180</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="step-line font-semibold text-slate-900">
+              Doanh thu Quý IV tăng bao nhiêu phần trăm so với doanh thu trung bình của cả năm? <em>(Làm tròn kết quả đến hàng phần mười)</em>
+            </div>
+
+            <div class="mcq-options" data-mcq data-answer="A">
+              <button type="button" class="mcq-btn" data-opt="A"><span class="mcq-letter">A</span><span>23,1%</span></button>
+              <button type="button" class="mcq-btn" data-opt="B"><span class="mcq-letter">B</span><span>20,5%</span></button>
+              <button type="button" class="mcq-btn" data-opt="C"><span class="mcq-letter">C</span><span>33,3%</span></button>
+              <button type="button" class="mcq-btn" data-opt="D"><span class="mcq-letter">D</span><span>18,8%</span></button>
+            </div>
+          </div>
+
+          <div class="q-col-right">
+            <h4><span>Lời giải điền khuyết • Câu 15</span></h4>
+            <div class="theory-box">
+              <strong>Công thức tỉ lệ tăng so với trung bình (TB):</strong>
+              Tỉ lệ tăng = <span class="fraction"><span class="fraction-num">Doanh thu Quý IV &minus; TB</span><span class="fraction-den">TB</span></span> &middot; 100%.
+            </div>
+            <div class="step-line">
+              • Doanh thu trung bình cả năm:
+            </div>
+            <div class="step-line font-semibold">
+              (120 + 150 + 135 + 180) : <input type="text" class="math-input w-xs" placeholder="" autocomplete="off" spellcheck="false" data-answer="4" /> = <input type="text" class="math-input w-md" placeholder="" autocomplete="off" spellcheck="false" data-answer="146,25|146.25" /> (triệu đồng).
+            </div>
+            <div class="step-line">
+              • Tỉ lệ tăng của Quý IV so với trung bình cả năm:
+            </div>
+            <div class="step-line font-semibold">
+              <span class="fraction">
+                <span class="fraction-num">
+                  <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="180" /> &minus; <input type="text" class="math-input w-md" placeholder="" autocomplete="off" spellcheck="false" data-answer="146,25|146.25" />
+                </span>
+                <span class="fraction-den">
+                  <input type="text" class="math-input w-md" placeholder="" autocomplete="off" spellcheck="false" data-answer="146,25|146.25" />
+                </span>
+              </span>
+              &times; 100% &approx; <input type="text" class="math-input w-sm" placeholder="" autocomplete="off" spellcheck="false" data-answer="23,1|23.1" />%.
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-6xl mx-auto px-3 sm:px-6 py-6 text-center text-xs text-slate-500 border-t border-slate-200 mt-4">
+    Lớp Toán Thầy Thống • Phiếu Ôn Tập Kiểm Tra Thường Xuyên Lần 3 – Toán 7 (Chương III. Thống Kê)
+  </footer>
+
+  <!-- ========================================================================
+       JAVASCRIPT ENGINE:
+       1. HÀM TẠO BIỂU ĐỒ QUẠT TRÒN MÀU SẮC createPieChartSVG(config)
+       2. BIỂU ĐỒ ĐOẠN THẲNG SVG CHUẨN TỌA ĐỘ
+       3. CHẤM ĐIỂM TỰ ĐỘNG, CẬP NHẬT NHÃN ĐỘNG TRÊN SVG, CHẾ ĐỘ GIÁO VIÊN & CONFETTI
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         1. BỘ DỰNG BIỂU ĐỒ QUẠT TRÒN LƯỢNG GIÁC MÀU SẮC createPieChartSVG(config)
+            - Quay thuận chiều kim đồng hồ bắt đầu từ hướng 12 giờ (-90 độ)
+            - Đường chỉ dẫn nét liền (leader lines) tự động căn trái/phải/đỉnh
+         ====================================================================== */
+      function polarToCartesian(cx, cy, r, angleDeg) {
+        var rad = (angleDeg * Math.PI) / 180;
+        return {
+          x: cx + r * Math.cos(rad),
+          y: cy + r * Math.sin(rad)
+        };
+      }
+
+      function f2(num) {
+        return Number(num).toFixed(2);
+      }
+
+      function createPieChartSVG(config) {
+        var width = config.width || 420;
+        var height = config.height || 240;
+        var cx = config.cx || width / 2;
+        var cy = config.cy || height / 2;
+        var r = config.radius || 76;
+        var slices = config.slices || [];
+        var currentAngle = -90; // Bắt đầu từ hướng 12 giờ (-90° trong SVG)
+
+        var paths = '';
+        var innerTexts = '';
+        var outerCallouts = '';
+
+        for (var i = 0; i < slices.length; i++) {
+          var s = slices[i];
+          var sweepDeg = (s.percent / 100) * 360;
+          var startAngle = currentAngle;
+          var endAngle = currentAngle + sweepDeg;
+          var midAngle = startAngle + sweepDeg / 2;
+
+          var pStart = polarToCartesian(cx, cy, r, startAngle);
+          var pEnd = polarToCartesian(cx, cy, r, endAngle);
+          var largeArc = sweepDeg > 180 ? 1 : 0;
+
+          var d = [
+            'M', f2(cx), f2(cy),
+            'L', f2(pStart.x), f2(pStart.y),
+            'A', f2(r), f2(r), 0, largeArc, 1, f2(pEnd.x), f2(pEnd.y),
+            'Z'
+          ].join(' ');
+
+          paths += '<path d="' + d + '" fill="' + s.color + '" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round" />';
+
+          // Nhãn nằm bên trong lát quạt (nếu có innerLabel)
+          if (s.innerLabel) {
+            var rInner = s.innerRadiusFactor ? r * s.innerRadiusFactor : r * 0.6;
+            var pIn = polarToCartesian(cx, cy, rInner, midAngle);
+            var animClass = s.updated ? ' class="svg-updated-label"' : '';
+            innerTexts += '<text x="' + f2(pIn.x) + '" y="' + f2(pIn.y + 4) + '"' + animClass + ' text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" fill="#ffffff">' + s.innerLabel + '</text>';
+          }
+
+          // Nhãn nằm bên ngoài kèm đường chỉ nét liền (nếu có outerLabel)
+          if (s.outerLabel) {
+            var animOuter = s.updated ? ' class="svg-updated-label"' : '';
+            if (s.topDirect) {
+              // Trường hợp lát nhỏ sát đỉnh 12h (như 5% ở Câu 5-8)
+              var pTop = polarToCartesian(cx, cy, r + 15, midAngle);
+              outerCallouts += '<text x="' + f2(pTop.x) + '" y="' + f2(pTop.y) + '"' + animOuter + ' text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" fill="#1e293b">' + s.outerLabel + '</text>';
+            } else {
+              var pEdge = polarToCartesian(cx, cy, r * 0.94, midAngle);
+              var pKnee = polarToCartesian(cx, cy, r + (s.kneeOffset || 18), midAngle);
+              var isRight = Math.cos((midAngle * Math.PI) / 180) >= 0;
+              var tailLen = s.tailLen || 16;
+              var pTip = {
+                x: pKnee.x + (isRight ? tailLen : -tailLen),
+                y: pKnee.y
+              };
+              var anchor = isRight ? 'start' : 'end';
+              var textX = pTip.x + (isRight ? 5 : -5);
+
+              outerCallouts += '<polyline points="' + f2(pEdge.x) + ',' + f2(pEdge.y) + ' ' + f2(pKnee.x) + ',' + f2(pKnee.y) + ' ' + f2(pTip.x) + ',' + f2(pTip.y) + '" fill="none" stroke="#475569" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />';
+              outerCallouts += '<text x="' + f2(textX) + '" y="' + f2(pTip.y + 4) + '"' + animOuter + ' text-anchor="' + anchor + '" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">' + s.outerLabel + '</text>';
+            }
+          }
+
+          currentAngle = endAngle;
+        }
+
+        return '<svg viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-label="' + (config.ariaLabel || 'Biểu đồ hình quạt tròn') + '">' + paths + innerTexts + outerCallouts + '</svg>';
+      }
+
+      /* ======================================================================
+         2. VẼ TẤT CẢ CÁC BIỂU ĐỒ SVG TRONG LÝ THUYẾT & 3 SHEETS
+         ====================================================================== */
+
+      /* 2.1. Biểu đồ quạt tròn minh họa Thẻ Lý thuyết 2 */
+      function renderTheoryPie() {
+        var el = document.getElementById('svg-theory-pie');
+        if (!el) return;
+        el.innerHTML = createPieChartSVG({
+          width: 220,
+          height: 175,
+          cx: 110,
+          cy: 88,
+          radius: 64,
+          ariaLabel: 'Biểu đồ quạt tròn minh họa 3 màu',
+          slices: [
+            { percent: 45, color: '#2563eb', innerLabel: '45%' },
+            { percent: 35, color: '#f97316', innerLabel: '35%' },
+            { percent: 20, color: '#10b981', innerLabel: '20%' }
+          ]
+        });
+      }
+
+      /* 2.2. Biểu đồ đoạn thẳng mini minh họa Thẻ Lý thuyết 3 */
+      function renderTheoryLine() {
+        var el = document.getElementById('svg-theory-line');
+        if (!el) return;
+        var svg = [
+          '<svg viewBox="0 0 230 165" role="img" aria-label="Biểu đồ đoạn thẳng minh họa">',
+          '<line x1="30" y1="135" x2="210" y2="135" stroke="#64748b" stroke-width="1.6" />',
+          '<line x1="30" y1="20" x2="30" y2="135" stroke="#64748b" stroke-width="1.6" />',
+          '<line x1="30" y1="98" x2="210" y2="98" stroke="#e2e8f0" stroke-width="1" />',
+          '<line x1="30" y1="62" x2="210" y2="62" stroke="#e2e8f0" stroke-width="1" />',
+          '<line x1="30" y1="26" x2="210" y2="26" stroke="#e2e8f0" stroke-width="1" />',
+          '<polyline points="50,108 98,74 146,86 194,38" fill="none" stroke="#2563eb" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />',
+          '<circle cx="50" cy="108" r="4.5" fill="#f97316" stroke="#fff" stroke-width="1.5" />',
+          '<circle cx="98" cy="74" r="4.5" fill="#f97316" stroke="#fff" stroke-width="1.5" />',
+          '<circle cx="146" cy="86" r="4.5" fill="#f97316" stroke="#fff" stroke-width="1.5" />',
+          '<circle cx="194" cy="38" r="4.5" fill="#f97316" stroke="#fff" stroke-width="1.5" />',
+          '<text x="50" y="152" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">T1</text>',
+          '<text x="98" y="152" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">T2</text>',
+          '<text x="146" y="152" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">T3</text>',
+          '<text x="194" y="152" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">T4</text>',
+          '</svg>'
+        ].join('');
+        el.innerHTML = svg;
+      }
+
+      /* 2.3. Hình phụ trợ Câu 4 (Môn thể thao yêu thích lớp 7A - cập nhật động Bơi lội ?% -> 15%) */
+      var q4Revealed = false;
+      function renderChartQ4(showSwimPercent) {
+        var el = document.getElementById('chart-q4');
+        if (!el) return;
+        var swimText = showSwimPercent ? '15%' : '?%';
+        el.innerHTML = createPieChartSVG({
+          width: 430,
+          height: 225,
+          cx: 215,
+          cy: 114,
+          radius: 74,
+          ariaLabel: 'Biểu đồ quạt tròn môn thể thao lớp 7A',
+          slices: [
+            { percent: 40, color: '#2563eb', innerLabel: '40%', outerLabel: 'Bóng đá (40%)', kneeOffset: 16, tailLen: 12 },
+            { percent: 25, color: '#f97316', innerLabel: '25%', outerLabel: 'Bóng rổ (25%)', kneeOffset: 16, tailLen: 12 },
+            { percent: 20, color: '#10b981', innerLabel: '20%', outerLabel: 'Cầu lông (20%)', kneeOffset: 16, tailLen: 12 },
+            { percent: 15, color: '#8b5cf6', innerLabel: swimText, outerLabel: 'Bơi lội (' + swimText + ')', kneeOffset: 18, tailLen: 12, updated: showSwimPercent }
+          ]
+        });
+      }
+
+      /* 2.4. Hình chính Cụm Câu 5, 6, 7, 8 (Học lực khối 7 - đúng góc quay đề cương gốc) */
+      function renderChartQ5to8() {
+        var el = document.getElementById('chart-q5-8');
+        if (!el) return;
+        el.innerHTML = createPieChartSVG({
+          width: 400,
+          height: 235,
+          cx: 200,
+          cy: 122,
+          radius: 78,
+          ariaLabel: 'Tỉ lệ xếp loại học lực cuối kì I của học sinh khối 7',
+          slices: [
+            { percent: 35, color: '#f97316', outerLabel: '35%', kneeOffset: 18, tailLen: 18 },
+            { percent: 30, color: '#2563eb', outerLabel: '30%', kneeOffset: 18, tailLen: 18 },
+            { percent: 30, color: '#10b981', outerLabel: '30%', kneeOffset: 18, tailLen: 18 },
+            { percent: 5,  color: '#8b5cf6', outerLabel: '5%', topDirect: true }
+          ]
+        });
+      }
+
+      /* 2.5. Hình chính Cụm Câu 9, 10 (Biểu đồ đoạn thẳng Nhiệt độ trung bình phường X) */
+      function renderChartQ9to10() {
+        var el = document.getElementById('chart-q9-10');
+        if (!el) return;
+
+        var W = 650;
+        var H = 290;
+        var padL = 52;
+        var padR = 28;
+        var padT = 22;
+        var padB = 42;
+        var plotW = W - padL - padR;
+        var plotH = H - padT - padB;
+
+        var data = [
+          { month: 'Tháng 1', val: 18 },
+          { month: 'Tháng 2', val: 20 },
+          { month: 'Tháng 3', val: 23 },
+          { month: 'Tháng 4', val: 27 },
+          { month: 'Tháng 5', val: 31 },
+          { month: 'Tháng 6', val: 33 }
+        ];
+
+        var yTicks = [0, 5, 10, 15, 20, 25, 30, 35, 40];
+        var gridLines = '';
+
+        for (var i = 0; i < yTicks.length; i++) {
+          var v = yTicks[i];
+          var yPos = padT + plotH - (v / 40) * plotH;
+          gridLines += '<line x1="' + padL + '" y1="' + f2(yPos) + '" x2="' + (W - padR) + '" y2="' + f2(yPos) + '" stroke="#e2e8f0" stroke-width="1.25" />';
+          gridLines += '<text x="' + (padL - 12) + '" y="' + f2(yPos + 4) + '" text-anchor="end" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#475569">' + v + '</text>';
+        }
+
+        var polyPts = [];
+        var dotsAndLabels = '';
+        var xStep = plotW / data.length;
+
+        for (var j = 0; j < data.length; j++) {
+          var xPos = padL + xStep * (j + 0.5);
+          var yVal = padT + plotH - (data[j].val / 40) * plotH;
+          polyPts.push(f2(xPos) + ',' + f2(yVal));
+
+          dotsAndLabels += '<circle cx="' + f2(xPos) + '" cy="' + f2(yVal) + '" r="5.2" fill="#f97316" stroke="#ffffff" stroke-width="2" />';
+          dotsAndLabels += '<text x="' + f2(xPos) + '" y="' + f2(yVal - 10) + '" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" fill="#0f172a">' + data[j].val + '</text>';
+          dotsAndLabels += '<text x="' + f2(xPos) + '" y="' + (H - 14) + '" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#1e293b">' + data[j].month + '</text>';
+        }
+
+        var polyline = '<polyline points="' + polyPts.join(' ') + '" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />';
+
+        el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Biểu đồ đoạn thẳng nhiệt độ trung bình phường X">' + gridLines + polyline + dotsAndLabels + '</svg>';
+      }
+
+      /* 2.6. Hình chính Câu 11 (Phương tiện đi học khối 7 - cập nhật động ?% -> 15%) */
+      var q11Revealed = false;
+      function renderChartQ11(showParentPercent) {
+        var el = document.getElementById('chart-q11');
+        if (!el) return;
+        var pTxt = showParentPercent ? '15%' : '?%';
+        el.innerHTML = createPieChartSVG({
+          width: 460,
+          height: 235,
+          cx: 230,
+          cy: 118,
+          radius: 76,
+          ariaLabel: 'Biểu đồ phương tiện đi học của học sinh khối 7',
+          slices: [
+            { percent: 45, color: '#2563eb', innerLabel: '45%', outerLabel: 'Xe đạp (45%)', kneeOffset: 16, tailLen: 14 },
+            { percent: 25, color: '#10b981', innerLabel: '25%', outerLabel: 'Đi bộ (25%)', kneeOffset: 16, tailLen: 14 },
+            { percent: 15, color: '#f97316', innerLabel: '15%', outerLabel: 'Xe buýt (15%)', kneeOffset: 16, tailLen: 14 },
+            { percent: 15, color: '#8b5cf6', innerLabel: pTxt, outerLabel: 'Bố mẹ đưa đón (' + pTxt + ')', kneeOffset: 18, tailLen: 10, updated: showParentPercent }
+          ]
+        });
+      }
+
+      /* 2.7. Hình phụ trợ Câu 14 (Tỉ lệ sách trong thư viện - cập nhật động ?% -> 25%) */
+      var q14Revealed = false;
+      function renderChartQ14(showComicPercent) {
+        var el = document.getElementById('chart-q14');
+        if (!el) return;
+        var cTxt = showComicPercent ? '25%' : '?%';
+        el.innerHTML = createPieChartSVG({
+          width: 445,
+          height: 225,
+          cx: 222,
+          cy: 114,
+          radius: 74,
+          ariaLabel: 'Biểu đồ tỉ lệ các loại sách trong thư viện',
+          slices: [
+            { percent: 40, color: '#2563eb', innerLabel: '40%', outerLabel: 'Sách tham khảo (40%)', kneeOffset: 15, tailLen: 10 },
+            { percent: 35, color: '#f97316', innerLabel: '35%', outerLabel: 'Sách giáo khoa (35%)', kneeOffset: 15, tailLen: 10 },
+            { percent: 25, color: '#10b981', innerLabel: cTxt, outerLabel: 'Truyện thiếu nhi (' + cTxt + ')', kneeOffset: 16, tailLen: 10, updated: showComicPercent }
+          ]
+        });
+      }
+
+      function mountAllCharts() {
+        renderTheoryPie();
+        renderTheoryLine();
+        renderChartQ4(false);
+        renderChartQ5to8();
+        renderChartQ9to10();
+        renderChartQ11(false);
+        renderChartQ14(false);
+      }
+
+      /* ======================================================================
+         3. LOGIC CHUẨN HÓA ĐÁP ÁN, CHẤM ĐIỂM TỰ ĐỘNG & CHẾ ĐỘ GIÁO VIÊN
+         ====================================================================== */
+      var teacherMode = false;
+      var studentSnapshot = { inputs: new Map(), mcqs: new Map() };
+      var sheetCelebrated = { 'sheet-1': false, 'sheet-2': false, 'sheet-3': false };
+      var allCelebrated = false;
+
+      /* Chuẩn hóa thông minh: không phân biệt hoa thường, dấu phẩy/chấm thập phân, khoảng trắng giữa các chữ số */
+      function normalizeText(val) {
+        if (typeof val !== 'string') return '';
+        var s = val.trim().toLowerCase();
+        // Đổi dấu phẩy sang dấu chấm cho số thập phân (VD: 4,8 -> 4.8; 146,25 -> 146.25)
+        s = s.replace(/,/g, '.');
+        // Bỏ ký hiệu % nếu học sinh lỡ gõ thêm vào ô số
+        s = s.replace(/%/g, '').trim();
+        // Gộp nhiều khoảng trắng liên tiếp
+        s = s.replace(/\s+/g, ' ');
+        // Nếu chuỗi chỉ gồm chữ số, dấu chấm, dấu trừ và khoảng trắng (VD: "2 000") thì xóa khoảng trắng
+        if (/^[\d.\-\s]+$/.test(s)) {
+          s = s.replace(/\s+/g, '');
+        }
+        return s;
+      }
+
+      function isInputRight(inp) {
+        var raw = inp.value;
+        if (!raw || raw.trim() === '') return false;
+        var normUser = normalizeText(raw);
+        var accepted = (inp.getAttribute('data-answer') || '').split('|');
+        for (var i = 0; i < accepted.length; i++) {
+          if (normUser === normalizeText(accepted[i])) {
+            return true;
+          }
+        }
+        return false;
+      }
+
+      function isMcqRight(mcqEl) {
+        var selected = (mcqEl.getAttribute('data-selected') || '').toUpperCase();
+        if (!selected) return false;
+        var allowed = (mcqEl.getAttribute('data-answer') || '').toUpperCase().split(',');
+        for (var i = 0; i < allowed.length; i++) {
+          if (selected === allowed[i].trim()) return true;
+        }
+        return false;
+      }
+
+      /* Đồng bộ biểu đồ quạt tròn động khi học sinh điền đúng tỉ lệ còn khuyết */
+      function syncDynamicPieCharts() {
+        if (teacherMode) {
+          renderChartQ4(true);
+          renderChartQ11(true);
+          renderChartQ14(true);
+          return;
+        }
+
+        var inpQ4 = document.getElementById('inp-q4-swim');
+        var nextQ4 = inpQ4 ? isInputRight(inpQ4) : false;
+        if (nextQ4 !== q4Revealed) {
+          q4Revealed = nextQ4;
+          renderChartQ4(q4Revealed);
+        }
+
+        var inpQ11 = document.getElementById('inp-q11-parent');
+        var nextQ11 = inpQ11 ? isInputRight(inpQ11) : false;
+        if (nextQ11 !== q11Revealed) {
+          q11Revealed = nextQ11;
+          renderChartQ11(q11Revealed);
+        }
+
+        var inpQ14 = document.getElementById('inp-q14-comic');
+        var nextQ14 = inpQ14 ? isInputRight(inpQ14) : false;
+        if (nextQ14 !== q14Revealed) {
+          q14Revealed = nextQ14;
+          renderChartQ14(q14Revealed);
+        }
+      }
+
+      /* Đánh giá từng Card câu hỏi, từng Sheet và Thanh tiến độ tổng */
+      function evaluateProgress(allowConfetti) {
+        syncDynamicPieCharts();
+        if (teacherMode) return;
+
+        var allInputs = document.querySelectorAll('.math-input');
+        var allMcqs = document.querySelectorAll('[data-mcq]');
+        var totalTasks = allInputs.length + allMcqs.length;
+        var doneTasks = 0;
+
+        for (var i = 0; i < allInputs.length; i++) {
+          if (isInputRight(allInputs[i])) doneTasks++;
+        }
+        for (var m = 0; m < allMcqs.length; m++) {
+          if (isMcqRight(allMcqs[m])) doneTasks++;
+        }
+
+        // Cập nhật trạng thái từng .question-card
+        var cards = document.querySelectorAll('.question-card');
+        for (var c = 0; c < cards.length; c++) {
+          var card = cards[c];
+          var cInps = card.querySelectorAll('.math-input');
+          var cMcqs = card.querySelectorAll('[data-mcq]');
+          var cTotal = cInps.length + cMcqs.length;
+          var cOk = 0;
+          var cTouched = 0;
+
+          for (var ci = 0; ci < cInps.length; ci++) {
+            if (cInps[ci].value.trim() !== '') cTouched++;
+            if (isInputRight(cInps[ci])) cOk++;
+          }
+          for (var cm = 0; cm < cMcqs.length; cm++) {
+            if (cMcqs[cm].getAttribute('data-selected')) cTouched++;
+            if (isMcqRight(cMcqs[cm])) cOk++;
+          }
+
+          var st = card.querySelector('.q-status');
+          var isCardDone = cTotal > 0 && cOk === cTotal;
+          if (isCardDone) {
+            card.classList.add('card-completed');
+            if (st) {
+              st.textContent = 'Hoàn thành đúng ✓';
+              st.className = 'q-status text-xs font-extrabold text-emerald-600';
+            }
+          } else {
+            card.classList.remove('card-completed');
+            if (st) {
+              if (cTouched > 0) {
+                st.textContent = 'Đang làm (' + cOk + '/' + cTotal + ')';
+                st.className = 'q-status text-xs font-bold text-amber-600';
+              } else {
+                st.textContent = 'Chưa hoàn thành';
+                st.className = 'q-status text-xs font-bold text-slate-400';
+              }
+            }
+          }
+        }
+
+        // Cập nhật huy hiệu từng Sheet & kiểm tra bắn Confetti
+        ['sheet-1', 'sheet-2', 'sheet-3'].forEach(function (sid, idx) {
+          var sec = document.getElementById(sid);
+          if (!sec) return;
+          var sCards = sec.querySelectorAll('.question-card');
+          var sDone = 0;
+          for (var k = 0; k < sCards.length; k++) {
+            if (sCards[k].classList.contains('card-completed')) sDone++;
+          }
+
+          var badge = document.getElementById('badge-' + sid);
+          if (badge) {
+            badge.textContent = sDone + '/' + sCards.length;
+            if (sCards.length > 0 && sDone === sCards.length) {
+              badge.classList.add('done');
+            } else {
+              badge.classList.remove('done');
+            }
+          }
+
+          if (sCards.length > 0 && sDone === sCards.length) {
+            if (!sheetCelebrated[sid] && allowConfetti) {
+              sheetCelebrated[sid] = true;
+              launchConfetti(90);
+              showToast('Chúc mừng! Em đã hoàn thành chính xác 100% các câu hỏi trong Sheet ' + (idx + 1) + '!', 'success');
+            }
+          } else {
+            sheetCelebrated[sid] = false;
+          }
+        });
+
+        // Cập nhật thanh tiến độ tổng trên Sticky Header
+        var pct = totalTasks > 0 ? Math.round((doneTasks / totalTasks) * 100) : 0;
+        var counterEl = document.getElementById('progress-counter');
+        var barEl = document.getElementById('progress-bar');
+        if (counterEl) counterEl.textContent = doneTasks + ' / ' + totalTasks + ' (' + pct + '%)';
+        if (barEl) barEl.style.width = pct + '%';
+
+        if (totalTasks > 0 && doneTasks === totalTasks) {
+          if (!allCelebrated && allowConfetti) {
+            allCelebrated = true;
+            setTimeout(function () { launchConfetti(180); }, 320);
+            showToast('XUẤT SẮC TUYỆT ĐỐI! Em đã hoàn thành đúng 100% toàn bộ Phiếu Ôn Tập Chương III – Thống Kê!', 'success');
+          }
+        } else {
+          allCelebrated = false;
+        }
+      }
+
+      /* Hiển thị thông báo Toast gọn đẹp */
+      var toastTimer = null;
+      function showToast(message, type) {
+        var wrap = document.getElementById('toast-banner');
+        var inner = document.getElementById('toast-inner');
+        var msg = document.getElementById('toast-msg');
+        if (!wrap || !inner || !msg) return;
+
+        msg.textContent = message;
+        inner.className = 'rounded-xl px-4 py-3 text-sm font-semibold flex items-center justify-between gap-3 border shadow-sm ';
+        if (type === 'success') {
+          inner.className += 'bg-emerald-50 border-emerald-300 text-emerald-900';
+        } else if (type === 'warning') {
+          inner.className += 'bg-rose-50 border-rose-300 text-rose-900';
+        } else {
+          inner.className += 'bg-blue-50 border-blue-300 text-blue-900';
+        }
+
+        wrap.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          wrap.classList.add('hidden');
+        }, 6000);
+      }
+
+      /* Chuyển đổi Chế độ Giáo viên (Hiện / Ẩn toàn bộ đáp án mẫu) */
+      function toggleTeacherMode() {
+        var allInputs = document.querySelectorAll('.math-input');
+        var allMcqs = document.querySelectorAll('[data-mcq]');
+        var btnEl = document.getElementById('btn-teacher-mode');
+        var lblEl = document.getElementById('teacher-mode-label');
+
+        if (!teacherMode) {
+          teacherMode = true;
+          studentSnapshot.inputs.clear();
+          studentSnapshot.mcqs.clear();
+
+          for (var i = 0; i < allInputs.length; i++) {
+            var inp = allInputs[i];
+            studentSnapshot.inputs.set(inp, {
+              value: inp.value,
+              correct: inp.classList.contains('correct'),
+              incorrect: inp.classList.contains('incorrect')
+            });
+            var sample = (inp.getAttribute('data-answer') || '').split('|')[0];
+            inp.value = sample;
+            inp.readOnly = true;
+            inp.classList.remove('correct', 'incorrect');
+            inp.classList.add('teacher-preview');
+          }
+
+          for (var m = 0; m < allMcqs.length; m++) {
+            var mcq = allMcqs[m];
+            studentSnapshot.mcqs.set(mcq, mcq.getAttribute('data-selected') || '');
+            var validList = (mcq.getAttribute('data-answer') || '').split(',').map(function (x) { return x.trim().toUpperCase(); });
+            var btns = mcq.querySelectorAll('.mcq-btn');
+            for (var b = 0; b < btns.length; b++) {
+              btns[b].classList.remove('correct', 'incorrect');
+              var opt = (btns[b].getAttribute('data-opt') || '').toUpperCase();
+              if (validList.indexOf(opt) !== -1) {
+                btns[b].classList.add('teacher-preview');
+              }
+            }
+          }
+
+          syncDynamicPieCharts();
+          if (lblEl) lblEl.textContent = '👨‍🏫 Đang bật Chế độ Giáo viên (Ẩn đáp án)';
+          if (btnEl) {
+            btnEl.classList.remove('bg-amber-50', 'text-amber-900');
+            btnEl.classList.add('bg-blue-700', 'text-white', 'border-blue-800');
+          }
+          showToast('Đã bật Chế độ Giáo viên: Hiển thị toàn bộ đáp án mẫu và số liệu đầy đủ trên các biểu đồ.', 'info');
+        } else {
+          teacherMode = false;
+
+          for (var j = 0; j < allInputs.length; j++) {
+            var inpR = allInputs[j];
+            inpR.readOnly = false;
+            inpR.classList.remove('teacher-preview');
+            var saved = studentSnapshot.inputs.get(inpR);
+            if (saved) {
+              inpR.value = saved.value;
+              if (saved.correct) inpR.classList.add('correct');
+              if (saved.incorrect) inpR.classList.add('incorrect');
+            } else {
+              inpR.value = '';
+            }
+          }
+
+          for (var n = 0; n < allMcqs.length; n++) {
+            var mcqR = allMcqs[n];
+            var prevSel = studentSnapshot.mcqs.get(mcqR) || '';
+            var btnsR = mcqR.querySelectorAll('.mcq-btn');
+            var validOpts = (mcqR.getAttribute('data-answer') || '').split(',').map(function (x) { return x.trim().toUpperCase(); });
+
+            for (var k = 0; k < btnsR.length; k++) {
+              btnsR[k].classList.remove('teacher-preview', 'correct', 'incorrect');
+              var code = (btnsR[k].getAttribute('data-opt') || '').toUpperCase();
+              if (prevSel && code === prevSel.toUpperCase()) {
+                if (validOpts.indexOf(code) !== -1) {
+                  btnsR[k].classList.add('correct');
+                } else {
+                  btnsR[k].classList.add('incorrect');
+                }
+              }
+            }
+          }
+
+          if (lblEl) lblEl.textContent = '👨‍🏫 Chế độ Giáo viên (Hiện đáp án)';
+          if (btnEl) {
+            btnEl.classList.remove('bg-blue-700', 'text-white', 'border-blue-800');
+            btnEl.classList.add('bg-amber-50', 'text-amber-900');
+          }
+          evaluateProgress(false);
+          showToast('Đã tắt Chế độ Giáo viên và khôi phục bài làm của học sinh.', 'info');
+        }
+      }
+
+      /* Chuyển đổi Tab hoặc bật chế độ Xem tất cả */
+      var viewAllActive = false;
+      function activateSingleTab(targetId) {
+        viewAllActive = false;
+        var btnViewAll = document.getElementById('btn-view-all');
+        if (btnViewAll) {
+          btnViewAll.classList.remove('bg-indigo-700', 'text-white');
+          btnViewAll.classList.add('bg-indigo-50', 'text-indigo-800');
+        }
+
+        var tabs = document.querySelectorAll('.sheet-tab');
+        var panels = document.querySelectorAll('.tab-panel');
+        for (var i = 0; i < tabs.length; i++) {
+          if (tabs[i].getAttribute('data-target') === targetId) {
+            tabs[i].classList.add('active');
+          } else {
+            tabs[i].classList.remove('active');
+          }
+        }
+        for (var j = 0; j < panels.length; j++) {
+          if (panels[j].id === targetId) {
+            panels[j].classList.add('active');
+          } else {
+            panels[j].classList.remove('active');
+          }
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function toggleViewAll() {
+        var panels = document.querySelectorAll('.tab-panel');
+        var tabs = document.querySelectorAll('.sheet-tab');
+        var btnViewAll = document.getElementById('btn-view-all');
+
+        if (!viewAllActive) {
+          viewAllActive = true;
+          for (var i = 0; i < panels.length; i++) panels[i].classList.add('active');
+          for (var t = 0; t < tabs.length; t++) tabs[t].classList.remove('active');
+          if (btnViewAll) {
+            btnViewAll.classList.remove('bg-indigo-50', 'text-indigo-800');
+            btnViewAll.classList.add('bg-indigo-700', 'text-white');
+          }
+          showToast('Đang hiển thị đồng thời Tóm tắt Lý thuyết và cả 3 Sheet bài tập để dò nhanh.', 'info');
+        } else {
+          activateSingleTab('tab-theory');
+        }
+      }
+
+      /* ======================================================================
+         4. GẮN SỰ KIỆN TƯƠNG TÁC CHO TOÀN TRANG
+         ====================================================================== */
+      function bindEvents() {
+        var allInputs = document.querySelectorAll('.math-input');
+        for (var i = 0; i < allInputs.length; i++) {
+          (function (inp) {
+            // Tự động chấm xanh ngay khi gõ đúng
+            inp.addEventListener('input', function () {
+              if (teacherMode) return;
+              inp.classList.remove('incorrect');
+              if (isInputRight(inp)) {
+                inp.classList.add('correct');
+              } else {
+                inp.classList.remove('correct');
+              }
+              evaluateProgress(true);
+            });
+
+            // Khi rời ô (blur/change): nếu khác rỗng và sai thì báo viền & nền đỏ nhẹ
+            inp.addEventListener('blur', function () {
+              if (teacherMode) return;
+              var v = inp.value.trim();
+              inp.classList.remove('correct', 'incorrect');
+              if (v === '') {
+                evaluateProgress(false);
+                return;
+              }
+              if (isInputRight(inp)) {
+                inp.classList.add('correct');
+              } else {
+                void inp.offsetWidth;
+                inp.classList.add('incorrect');
+              }
+              evaluateProgress(true);
+            });
+
+            // Nhấn Enter để chuyển nhanh sang ô kế tiếp
+            inp.addEventListener('keydown', function (ev) {
+              if (ev.key === 'Enter') {
+                ev.preventDefault();
+                inp.blur();
+                if (isInputRight(inp)) {
+                  var nextIdx = Array.prototype.indexOf.call(allInputs, inp) + 1;
+                  if (nextIdx < allInputs.length) {
+                    allInputs[nextIdx].focus();
+                  }
+                }
+              }
+            });
+          })(allInputs[i]);
+        }
+
+        // Các nút chọn phương án Trắc nghiệm A, B, C, D
+        var mcqGroups = document.querySelectorAll('[data-mcq]');
+        for (var m = 0; m < mcqGroups.length; m++) {
+          (function (group) {
+            var btns = group.querySelectorAll('.mcq-btn');
+            var allowed = (group.getAttribute('data-answer') || '').split(',').map(function (x) { return x.trim().toUpperCase(); });
+
+            for (var b = 0; b < btns.length; b++) {
+              (function (btn) {
+                btn.addEventListener('click', function () {
+                  if (teacherMode) return;
+                  var code = (btn.getAttribute('data-opt') || '').toUpperCase();
+                  group.setAttribute('data-selected', code);
+
+                  for (var k = 0; k < btns.length; k++) {
+                    btns[k].classList.remove('correct', 'incorrect');
+                  }
+
+                  if (allowed.indexOf(code) !== -1) {
+                    btn.classList.add('correct');
+                  } else {
+                    void btn.offsetWidth;
+                    btn.classList.add('incorrect');
+                  }
+                  evaluateProgress(true);
+                });
+              })(btns[b]);
+            }
+          })(mcqGroups[m]);
+        }
+
+        // Điều hướng Tabs
+        var sheetTabs = document.querySelectorAll('.sheet-tab');
+        for (var t = 0; t < sheetTabs.length; t++) {
+          (function (tabBtn) {
+            tabBtn.addEventListener('click', function () {
+              activateSingleTab(tabBtn.getAttribute('data-target'));
+            });
+          })(sheetTabs[t]);
+        }
+
+        var btnStartS1 = document.getElementById('btn-start-sheet1');
+        if (btnStartS1) {
+          btnStartS1.addEventListener('click', function () {
+            activateSingleTab('sheet-1');
+          });
+        }
+
+        // Nút Xem tất cả & Chế độ Giáo viên
+        var btnViewAll = document.getElementById('btn-view-all');
+        if (btnViewAll) btnViewAll.addEventListener('click', toggleViewAll);
+
+        var btnTeacher = document.getElementById('btn-teacher-mode');
+        if (btnTeacher) btnTeacher.addEventListener('click', toggleTeacherMode);
+
+        // Nút Làm lại & Hộp thoại xác nhận
+        var modal = document.getElementById('reset-modal');
+        var btnReset = document.getElementById('btn-reset');
+        var btnCancel = document.getElementById('btn-cancel-reset');
+        var btnConfirm = document.getElementById('btn-confirm-reset');
+
+        if (btnReset && modal) {
+          btnReset.addEventListener('click', function () {
+            if (teacherMode) toggleTeacherMode();
+            modal.classList.remove('hidden');
+          });
+        }
+        if (btnCancel && modal) {
+          btnCancel.addEventListener('click', function () {
+            modal.classList.add('hidden');
+          });
+        }
+        if (btnConfirm && modal) {
+          btnConfirm.addEventListener('click', function () {
+            for (var i = 0; i < allInputs.length; i++) {
+              allInputs[i].value = '';
+              allInputs[i].classList.remove('correct', 'incorrect', 'teacher-preview');
+            }
+            for (var m = 0; m < mcqGroups.length; m++) {
+              mcqGroups[m].removeAttribute('data-selected');
+              var bList = mcqGroups[m].querySelectorAll('.mcq-btn');
+              for (var k = 0; k < bList.length; k++) {
+                bList[k].classList.remove('correct', 'incorrect', 'teacher-preview');
+              }
+            }
+            evaluateProgress(false);
+            modal.classList.add('hidden');
+            showToast('Đã làm mới toàn bộ bài ôn tập. Chúc em làm bài đạt điểm tối đa!', 'info');
+          });
+        }
+
+        var btnCloseToast = document.getElementById('toast-close');
+        if (btnCloseToast) {
+          btnCloseToast.addEventListener('click', function () {
+            document.getElementById('toast-banner').classList.add('hidden');
+          });
+        }
+      }
+
+      /* ======================================================================
+         5. HIỆU ỨNG PHÁO GIẤY CONFETTI NHẸ NHÀNG (HTML5 CANVAS)
+         ====================================================================== */
+      var canvas = document.getElementById('confetti-canvas');
+      var ctx = canvas ? canvas.getContext('2d') : null;
+      var particles = [];
+      var animId = null;
+
+      function resizeConfetti() {
+        if (!canvas) return;
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeConfetti);
+      resizeConfetti();
+
+      function launchConfetti(count) {
+        if (!canvas || !ctx) return;
+        resizeConfetti();
+        var colors = ['#2563eb', '#f97316', '#10b981', '#8b5cf6', '#eab308', '#ec4899'];
+        for (var i = 0; i < count; i++) {
+          particles.push({
+            x: canvas.width * (0.2 + Math.random() * 0.6),
+            y: canvas.height * 0.32,
+            vx: (Math.random() - 0.5) * 13,
+            vy: -(Math.random() * 11 + 5),
+            size: Math.random() * 7 + 5,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            rot: Math.random() * 360,
+            rotSpeed: (Math.random() - 0.5) * 11,
+            gravity: 0.3,
+            alpha: 1
+          });
+        }
+        if (!animId) stepConfetti();
+      }
+
+      function stepConfetti() {
+        if (!ctx || !canvas) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (var i = particles.length - 1; i >= 0; i--) {
+          var p = particles[i];
+          p.x += p.vx;
+          p.vy += p.gravity;
+          p.y += p.vy;
+          p.vx *= 0.99;
+          p.rot += p.rotSpeed;
+
+          if (p.y > canvas.height - 45) p.alpha -= 0.04;
+          if (p.alpha <= 0 || p.y > canvas.height + 25) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          ctx.restore();
+        }
+
+        if (particles.length > 0) {
+          animId = requestAnimationFrame(stepConfetti);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          animId = null;
+        }
+      }
+
+      /* Khởi chạy ứng dụng */
+      window.onload = function () {
+        mountAllCharts();
+        bindEvents();
+        evaluateProgress(false);
+      };
+    })();
+  </script>
+</body>
+</html>
